@@ -12,4 +12,15 @@ Oriol Bohigas, Marie-Joya Giannoni, and Charles Schmit.
   fluctuation laws.
 \newblock {\em Physical review letters}, 52(1):1, 1984.
 
+\bibitem{lee2007}
+H-J Lee and Ralf Bulla.
+\newblock Quantum phase transitions in the bosonic single-impurity anderson
+  model.
+\newblock {\em The European Physical Journal B}, 56(3):199--203, 2007.
+
+\bibitem{goldsteinclassicalmechanics}
+Herbert Goldstein.
+\newblock {\em Classical mechanics}.
+\newblock Pearson Education India, 2011.
+
 \end{thebibliography}

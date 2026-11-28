@@ -24,13 +24,65 @@ average and time-average is classically filled in by ergodicity. The notion of
 ergodicity spurs the study of chaos, in that strongly globaly chaotic system is 
 guaranteed to be ergodic and thermal (Appendix~\ref{app:classical_chaos}). 
 
-However, for quantum systems, the quantization of canonical variables foils the 
+For quantum systems, the same question remains, but the extension is not strightforward.
+This is because the quantization of canonical variables foils the 
 phase space from being well-defined \cite{dalessio2016}. Replacing the classical 
 phase space with Hilbert space is not viable as well, for the time evolution is 
 norm preserving so there is no ``exponentially diverging" trajectory. 
 
 One of the most widely accepted definition of quantum chaos, therefore, 
-relies on the concept of randomness; the 
+comes from the statistical property of energy levels. The handwavy intuition behind
+this statement is that when the system is chaotic, there should be interaction that mixes
+integrability-originating degenerate symmetry sectors (Appendix~\ref{app:quantum_chaos}). 
+Specifically, the Bohigas--Giannoni--Schmit (BGS) conjecture states that if the system
+is classically chaotic, the energy level statistics of the quantized Hamiltonian should
+follow the statistics of Gaussian orthogonal/unitary ensemble (GOE/GUE). In addition,
+Berry--Tabor conjecture claims that classically integrable, the energy level statistics 
+should follow Poissonian statistics \cite{dalessio2016, bohigas1984}. 
+
+In this paper, motivated by the BGS/Berry-Tabor conjecture, we study the classical and 
+quantum chaos of a bosonic single-impurity Anderson model\cite{lee2007}, which 
+comprises a single bosonic impurity mode coupled to a multiple leaf bosonic modes. 
+To investigate the classical chaos, the maximal Lyapunov exponent of the classical 
+counterpart of the Hamiltonian is calculated. Then the level statistics of the corresponding
+quantized Hamiltonian is calculated to investigate the quantum chaos. To compare the 
+classical and quantum chaos, the average gap ratio is compared with the average Lyapunov 
+exponent.
+
+
+
+
+
+\section{Methods}
+\subsection{Bosonic Single-impurity Anderson Model}
+
+Bosonic single-impurity Anderson model is a bosonic version of the single-impurity 
+Anderson model, which is a model for a single bosonic impurity 
+embedded in a bosonic bath\cite{lee2007}. The explicit form of the Hamiltonian is
+\begin{equation}
+  H = \frac{K}{2}m^\dagger m^\dagger m m
+    + \sum_{i=1}^{n_s}\delta_i s_i^\dagger s_i
+    + g\sum_{i=1}^{n_s}\left (ms_i^\dagger+s_i m^\dagger\right ),
+  \label{eq:quantum-hamiltonian}
+\end{equation}
+, where $n_s$ denotes the number of bath (or leaf) modes, $K$ is the on-site 
+interaction strength (or ``Kerr strength"), $\delta_i$ is the energy 
+of the $i$-th bath mode (or ``disorder strength"), and $g$ is 
+the beam splitting coupling strength between the impurity and bath modes. 
+The operators $m^\dagger$ and $m$ are the creation and annihilation operators 
+for the impurity mode, while $s_i^\dagger$ and $s_i$ are the creation and 
+annihilation operators for the $i$-th bath mode.
+
+The classical counterpart of the Hamiltonian in Eq.~\eqref{eq:quantum-hamiltonian}
+is 
+\begin{align*}
+    H_\mathrm{classial}(q, p) = \frac{K}{2}I_m^2 
+    + \sum_i\delta_iI_i
+    +\sum_i 2g_i\sqrt{I_m I_i}\cos{(\theta_m - \theta_i)}
+\end{align*}
+
+(see Appendix~\ref{app:classical_hamiltonian} for details)
+
 
 \newpage
 \appendix
@@ -156,16 +208,21 @@ $\lambda_\mathrm{max}$ requires $\lambda_i<0$ for some $i$ due to volume
 conservation, 
 \end{comment}
 
-\section{The link between quantum chaos and classical chaos}
+\section{The link between quantum chaos and classical chaos}\label{app:quantum_chaos}
 
 \subsection{BGS/Berry-Tabor Conjecture}
 
-The conjecture states that if system is classically chaotic, the quantized hamiltonian 
-should follow the statistics suggested by GOE/GUE ensemble  \cite{dalessio2016, bohigas1984}. Also, if system is 
+The conjecture states that if system is classically chaotic, then the eigenvalue of the 
+quantized hamiltonian should follow the statistics suggested by GOE/GUE ensemble  
+\cite{dalessio2016, bohigas1984}. Also, if system is 
 classically non-chaotic, the quantized hamiltonian should show Poissonian statistics". 
 This is not tied to thermalization, prethermalization, and so forth. Also, there are 
 some intuitive explanation (which is based on eigenstate delocalization), but this has 
 not been proven so that is the reason why it is called ``conjecture". 
+\subsection{Chaotic Eigenfunction}
+The statement that the 
+
+
 
 \subsection{Eigenstate Thermalization Hypothesis}
 
@@ -210,6 +267,39 @@ general independent of system size, so this relation in general sets the limit o
 $\sum_{m\neq n}|O_{mn}|^2(E_m - E_n)^2$. So, this roughly reveals the distribution 
 of $O_{mn}$ on energy difference $E_m - E_n$ gives the time corelation. So one natural 
 hypothesis would be in a 
+
+\section{Classical Hamiltonian of Bosonic Single-impurity Anderson Model}
+\label{app:classical_hamiltonian}
+The classical counterpart of the Hamiltonian in Eq.~\eqref{eq:quantum-hamiltonian} 
+is obtained  by identifying quadrature operator as a canonical position and 
+momentum; i.e., for an annihilation operator $a$
+
+\begin{align*}
+a = \frac{q+ip}{\sqrt{2}} \rightarrow a^\dagger a = \frac{q^2+p^2+i[q, p]}{2}
+\end{align*}
+
+If we regard normal ordered Hamiltonian to remove ordering ambiguity,
+
+\begin{align*}
+    H_\mathrm{classial}(q, p) = \frac{K}{8}(q_m^2+p_m^2)^2 
+    +\sum_i\frac{\delta_i}{2}(q_i^2+p_i)^2+ \sum_i g_i(q_mq_{s_i}+p_mp_{s_i})
+\end{align*}
+In an action-angle variable, following the result from 
+Ref.~\cite{goldsteinclassicalmechanics}, we can define the action-angle variable 
+as
+\begin{align*}
+    &q_i = \sqrt{2I_i}\cos(\theta_i)\\
+    &p_i = -\sqrt{2I_i}\sin(\theta_i)
+\end{align*}
+such that
+
+\begin{align*}
+    H_\mathrm{classial}(q, p) = \frac{K}{2}I_m^2 
+    + \sum_i\delta_iI_i
+    +\sum_i 2g_i\sqrt{I_m I_i}\cos{(\theta_m - \theta_i)}
+\end{align*}
+
+
 
 \newpage
 \bibliographystyle{unsrt}
