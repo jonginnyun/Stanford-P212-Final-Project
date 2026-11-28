@@ -9,20 +9,122 @@
 \maketitle
 
 \section{Introduction}
-Statistical mechanics, which is one of the core bedrocks of modern physics, relies on the notion of ensemble average. However, 
-the quantity to which we apply such notion is usually time-averaged one. This disparity between the notion of ensemble average 
-and time-average is classically filled in by ergodicity, motivating the study of its relation to chaos in that globally chaotic 
-system guarantees ergodicity (Appendix A). 
+Statistical mechanics, which is one of the core bedrocks of modern physics, relies on the 
+notion of ensemble average. However, the quantity to which we apply such notion is usually 
+time-averaged one. This disparity between the notion of ensemble average and time-average is 
+classically filled in by ergodicity. The notion of ergodicity spurs the study of chaos, in that 
+strongly globaly chaotic system is guaranteed to be ergodic and thermal (Appendix A). 
 
-However, for quantum systems, the quantization of canonical variables foils the phase space from being well-defined. Replacing 
-the classical phase space with Hilbert space is not viable as well, for the time evolution is norm preserving so there is no 
-``exponentially diverging" trajectory. 
+However, for quantum systems, the quantization of canonical variables foils the phase space 
+from being well-defined \cite{dalessio2016}. Replacing the classical phase space with Hilbert space is not viable 
+as well, for the time evolution is norm preserving so there is no ``exponentially diverging" 
+trajectory. 
 
 One of the most widely accepted definition of quantum chaos, therefore, relies on the concept of randomness; the 
 
 \newpage
-\section{Appendix A}
+\section{Appendix A: Classical Chaos and Ergodicity}
+\subsection{Microcanonical Average}
 
+The ``postulate of equal a priori probability" states the probability measure is equal in 
+the entire phase space with a given macroscopic variable. But there is nontrivial microcanonical 
+measure $\mu_E(x)$ upon which the thermal value is defined
+$$
+A_\mathrm{thermal} = \int_{\Gamma_E} A(x)d \mu_E(x)
+$$
+
+\subsection{Ergodicity}
+
+The system is ergodic if ``the long-time average of an observable with any initial state is 
+identical to the ensemble average. So, in terms of flow $\Phi_t(x_0): X\times T\rightarrow X$, 
+$$
+\bar{A}(x_0) = \lim_{T\rightarrow \infty} \frac{1}{T}\int^{T}_0 A(\Phi_t(x_0))dt 
+=  A_\mathrm{thermal}
+$$
+
+The formal definition is ``Time invariant subset of phase space should have a measure of either 
+0 or 1." This indicates there should be only one invariant set with nontrivial probability 
+measure. This is tied with integrability, as integrable system has invariant sets with 
+non-zero measure so it means they are not ergodic. 
+Thus, this results in 
+$$
+\lim_{T\rightarrow \infty} \frac{1}{T}\int^{T}_0 A(\Phi_t(x_0))dt =  \lim_{T\rightarrow \infty} \frac{1}{T}\int^{T}_0 \int_{\Gamma_E}A(x)d\mu_E(x)dt = A_\mathrm{thermal}
+$$
+Therefore, if the system is ergodic, it means the long time average of an observable is 
+thermal value.
+
+\subsection{Typicality}
+
+Typicality is a statement about a short time measurement, which is an additional assumption such 
+that the measure is essentially 1 for the set of equilbrium. Formally, for a macroscopic 
+observable $A(x)$, the typically states that
+\begin{align*}
+    &\Gamma_\mathrm{eq} = \{x\in \Gamma_E| |A(x) - A_\mathrm{thermal}|<\epsilon\}\\
+    &\mu_E(\Gamma_\mathrm{eq}) \approx 1
+\end{align*}. Then in most time it is within $\Gamma_\mathrm{eq}$. 
+
+\subsection{Thermalization}
+This is related to the previously defined $\Gamma_\mathrm{thremal}$. 
+The precise definition of thermalization should mention which initial state is prepared, 
+which observable is observed, and in which timescale the observable approaches thermal value.
+Specifically, this is often done by preparing an initial state inside a conserved set, 
+but outside $\Gamma_\mathrm{thremal}$. And $A(\Phi_t(x_0))$ is observed, and it should 
+approach thermal value in most time (although there should be recurrence). 
+Often it approaches to thermal value exponentially, but it is not a universal characteristic. 
+Also, equilibration does not necessarily mean thermalization
+\subsection{Mixing}
+The system has ``mixing" property when, for any $A, B \subset \Gamma_E$,
+$$
+\lim_{t\rightarrow\infty}\mu(\Phi_t(A)\cap B) = \mu(A) \mu(B)
+$$
+This formula is tied to the notion of ``phase space filamentation"; the statistical independence 
+in the formula guarantees that the probability measure to be in $B$ only relies on $\mu(B)$ 
+(in a sense of conditional probability) and becomes uncorrelated with $A$. 
+This is often practically regarded as an engine of thermalizaion, in regard that the system
+gets rid of the memory of initial state. 
+
+Meanwhile, one interesting consequence related to mixing is that the system is ergodic if and only
+if
+$$
+\lim_{T\rightarrow\infty}\frac{1}{T}\int_0^T\mu(\Phi_t(A)\cap B) = \mu(A)\mu(B)
+$$
+. This can be derived as follows.
+
+($\Rightarrow$) Let infinite time average of $f(x)$ be $f^*(x)$. Then $f^*(\Phi_s(x)) = f^*(x)$ 
+as the the diverging denominator make error 0. Thus, $E_c = \{x \mid f^*(x) = c\}$ is 
+time-invariant as shown above, and concomitantly, by ergodicity, $\mu(E_c)$ is 1 or 0. 
+Now as $f$, use $\mathbf{1}_B(x)$, which is 1 iff $x \in B$. 
+Then $\lim_{T\to\infty}\frac{1}{T}\int_0^T \mathbf{1}_B(\Phi_t (x))dt = \mu(B)$. 
+Thus, 
+
+\begin{align*}
+\int_A \left(\lim_{T\to\infty}\frac{1}{T}\int_0^T \mathbf{1}_B(\Phi_t( x))dt\right) d\mu(x) &= \left(\lim_{T\to\infty}\frac{1}{T}\int_0^T \int_A \mathbf{1}_B(\Phi_t( x))d\mu(x)dt\right) \\
+ &= \left(\lim_{T\to\infty}\frac{1}{T}\int_0^T \int_{A\cap \Phi_{-t}(B)} 1 d\mu(x)dt\right) \\
+  &= \left(\lim_{T\to\infty}\frac{1}{T}\int_0^T \mu(A\cap \Phi_{-t}(B))dt\right) \\
+ &= \int_A \mu(B)\,d\mu(x)= \mu(B)\mu(A)
+\end{align*} 
+($\Leftarrow$) Just insert invariant set to the identity. Let such invariant set $E$. 
+Then $\mu(E) = \mu(E)^2$ such that it is either 0 or 1. 
+Also, note that mixing is stronger constraint than ergodicity. 
+If the system is mixing, then it means the system is ergodic. 
+But as shown above, the converse is not true.
+
+\subsection{Classical Chaos}
+Actually, and surprisingly, there is no single, universally agreed-upon definition of 
+`classical chaos' across mathematics and physics. Here, I only introduce 
+measure-theoretic definition of classical chaos, but there are other definitions such as 
+Devaney Chaos. 
+
+In physics, the chaos is usually defined with microcanonical shell $\Gamma_E$ with 
+the invariant measure $\mu_E$, as an exponential instability represented by Lyapunov exponent. 
+More formally, the dynamics on $\Gamma_E$ is chaotic if there exists a measurable subset 
+$U \subset \Gamma_E$ with $\mu_E(U) > 0$ such that the maximal Lyapunov exponent satisfies 
+$\lambda_{\mathrm{max}}(x) > 0$ for all $x \in U$.
+
+
+\newpage
+\bibliographystyle{unsrt}
+\bibliography{refs}
 \begin{thebibliography}{9}
 \setlength{\itemsep}{0.2em}
 \bibitem{dalessio2016} L. D'Alessio, Y. Kafri, A. Polkovnikov, and M. Rigol,
@@ -47,6 +149,20 @@ Distribution of the ratio of consecutive level spacings in random matrix
 ensembles, \emph{Phys. Rev. Lett.} \textbf{110}, 084101 (2013).
 \bibitem{yoshida1990} H. Yoshida, Construction of higher order symplectic integrators,
 \emph{Phys. Lett. A} \textbf{150}, 262 (1990).
+@article{banks1992devaney,
+  title={On Devaney's definition of chaos},
+  author={Banks, John and Brooks, Jeffrey and Cairns, Grant and Davis, Gary and Stacey, Peter},
+  journal={The American mathematical monthly},
+  volume={99},
+  number={4},
+  pages={332--334},
+  year={1992},
+  publisher={Taylor \& Francis}
+}
+
+
+
+
 \end{thebibliography}
 
 \end{document}
