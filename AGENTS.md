@@ -17,6 +17,7 @@ this repo. HumanThis file is for the things we otherwise re-explain at the start
 - The detailed logging insturctions are as follows.
   - For a single chat under the project, make a corresponding file.
   - Each file contains "raw" prompt input and "raw" output that made by Agents.
+    - declare which model is used to generate such output for every output.
   - Whenever user inputs prompt, update the file so that the file contains every "raw" prompt and outputs 
   - The corresponding markdown file should be exact copy of the chat.
   - Occasionally, the user could use Korean as a prompt, and you might be forced to answer in Korean as well. In those cases, make a copy that translates those Korean promps into english.
