@@ -22,6 +22,8 @@ this repo. HumanThis file is for the things we otherwise re-explain at the start
   - The corresponding markdown file should be exact copy of the chat.
   - Occasionally, the user could use Korean as a prompt, and you might be forced to answer in Korean as well. In those cases, make a copy that translates those Korean promps into english.
     - Ensure that other english prompts are intact, and the translation should be as correct as possible.
+  - Storing every output means you should store figure/image that I or you used in the subdirectory of `AI_Prompts\`
+    - use `AI_Prompts\images`
 - When storing prompts and outputs, DO NOT MODIFY. Store every prompt input and output as it is.
 - It must be the EXACT COPY of the chat that the user sees.
 

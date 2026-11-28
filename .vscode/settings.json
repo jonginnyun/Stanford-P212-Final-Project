@@ -1,0 +1,11 @@
+{
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "pdfLaTeX (two passes)",
+      "tools": ["pdflatex", "pdflatex"]
+    }
+  ],
+  "latex-workshop.latex.recipe.default": "pdfLaTeX (two passes)",
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.autoBuild.cleanAndRetry.enabled": false
+}
