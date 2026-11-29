@@ -18,6 +18,12 @@ H-J Lee and Ralf Bulla.
   model.
 \newblock {\em The European Physical Journal B}, 56(3):199--203, 2007.
 
+\bibitem{li2026cascaded}
+Ziqian Li, Eesh Gupta, Fang Zhao, Riju Banerjee, Yao Lu, Tanay Roy, Andrew
+  Oriani, Andrei Vrajitoarea, Srivatsan Chakram, and David~I Schuster.
+\newblock A cascaded random access quantum memory.
+\newblock {\em Nature Physics}, pages 1--7, 2026.
+
 \bibitem{gutzwiller1971}
 Martin~C Gutzwiller.
 \newblock Periodic orbits and classical quantization conditions.
@@ -26,6 +32,6 @@ Martin~C Gutzwiller.
 \bibitem{goldsteinclassicalmechanics}
 Herbert Goldstein.
 \newblock {\em Classical mechanics}.
-\newblock Pearson Education India, 2011.
+\newblock Pearson Education, 2011.
 
 \end{thebibliography}

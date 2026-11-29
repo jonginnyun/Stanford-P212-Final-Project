@@ -69,32 +69,98 @@ exponent.
 \section{Methods}
 \subsection{Bosonic Single-impurity Anderson Model}
 
-Bosonic single-impurity Anderson model is a bosonic version of the single-impurity 
-Anderson model, which is a model for a single bosonic impurity 
-embedded in a bosonic bath\cite{lee2007}. The explicit form of the Hamiltonian is
+The bosonic single-impurity Anderson model is a bosonic version of the single-impurity 
+Anderson model, which is a model for a single bosonic impurity embedded in a bosonic bath
+\cite{lee2007}. The explicit form of the Hamiltonian is
 \begin{equation}
   H = \frac{K}{2}m^\dagger m^\dagger m m
     + \sum_{i=1}^{n_s}\delta_i s_i^\dagger s_i
     + g\sum_{i=1}^{n_s}\left (ms_i^\dagger+s_i m^\dagger\right ),
   \label{eq:quantum-hamiltonian}
 \end{equation}
-, where $n_s$ denotes the number of bath (or leaf) modes, $K$ is the on-site 
-interaction strength (or ``Kerr strength"), $\delta_i$ is the energy 
-of the $i$-th bath mode (or ``disorder strength"), and $g$ is 
-the beam splitting coupling strength between the impurity and bath modes. 
+. Here, $n_s$ denotes the number of bath (or leaf) modes, $K$ is the on-site interaction 
+strength (or Kerr strength), $\delta_i$ is the detuning $i$-th bath mode (or disorder strength),
+and $g$ is the beam-splitter coupling strength between the impurity and each bath mode. 
 The operators $m^\dagger$ and $m$ are the creation and annihilation operators 
 for the impurity mode, while $s_i^\dagger$ and $s_i$ are the creation and 
-annihilation operators for the $i$-th bath mode.
+annihilation operators for the $i$-th bath mode. Meanwhile, the unit of energy scale 
+in this paper is $h = 1$ or $\hbar = 1$ depending on the context. 
+For the latter numerics, we use $n_s=4$ and fix each coupling at $g=20$ kHz to match with the
+pratical experimental availability\cite{li2026cascaded}. Note that when the disorder is random,
+the symmetry sector is determined by the total photon number, as it commutes with the 
+Hamiltonian regardless of the parameter. Thus, in this paper, we investiage a fixed photon
+number sector for a gap ratio calculation as discussed in Appendix~\ref{app:quantum_chaos}. 
 
-The classical counterpart of the Hamiltonian in Eq.~\eqref{eq:quantum-hamiltonian}
-is 
+The classical counterpart of the Hamiltonian in Eq.~\eqref{eq:quantum-hamiltonian} follows by
+replacing the operators in this normal-ordered Hamiltonian by complex amplitudes 
+(see Appendix~\ref{app:classical_hamiltonian} for details). 
+For $z_j=(q_j+ip_j)/\sqrt{2}=\sqrt{I_j}\exp(-i\theta_j)$,
+the symbol of $m^{\dagger 2}m^2$ is $|z_m|^4=I_m^2$. In the action and
+angle variables of the modes, the Hamiltonian becomes 
 \begin{align*}
     H_\mathrm{classial}(q, p) = \frac{K}{2}I_m^2 
     + \sum_i\delta_iI_i
     +\sum_i 2g_i\sqrt{I_m I_i}\cos{(\theta_m - \theta_i)}
 \end{align*}
+. As discussed in Appendix~\ref{app:classical_hamiltonian},
+$I_{\rm tot}=I_m+\sum_i I_{s_i}$ is conserved, which is the classical counterpart of the
+conservation of total photon number $\hat N=m^\dagger m+\sum_i s_i^\dagger s_i$ discussed above.
+Throughout the paper, we use $I_{\rm tot}=N=3$, which gives $\binom{7}{4}=35$ Fock states for
+a quantum Hamiltonian. See Appendix~\ref{app:classical_hamiltonian} for more detail.
 
-(see Appendix~\ref{app:classical_hamiltonian} for details)
+One of the interesting feature is that the integrability of the Hamiltonian can be tuned by
+Kerr $K$ of the cental mode. At $K=0$ and $\delta_i \neq 0$, the Hamiltonian is quadratic, 
+so with a proper basis transformation it can be described as a decoupled Harmonic oscillator. 
+This indicates that the system is integrable when $K=0$. On the other hand, when $K\neq0$ and 
+$\delta_i = 0$, the system can be thought of as a interaction with one bright mode 
+$b=(s_1+s_2+s_3+s_4)/2$ and central mode. Thus every canonical operator for $n_s-1$ dark mode 
+does not appear in the Hamiltonian, which gives $2n_s - 2$ number of conserved quantities. 
+Along with the number of bright mode, this can be thought of as ``more than integrable", in a 
+sense that the number of conserved quantity is more than the system size. In this regard,
+varying the disorder lifts this ``more than integrablity," whereas varying the Kerr lifts
+the standard integrability. Thus, in this paper, the response under Kerr $K$ and disorder 
+$\delta_i$ is invesitaged.
+
+In addition, the number of energy levels are not enough as the system size is limited, 
+we investigated statistics of the levels of disorder ensemble. For each disorder realization,
+we draw four independent standard Gaussian numbers $\xi$, subtract their mean, and divide by their 
+root-mean-square fluctuation. This ensures that $\sum_i\xi_i=0$ and $\sum_i\xi_i^2/4=1$. 
+We set $\delta_i=W\xi_i$, so the disorder strength $W$ is the root-mean-square detuning of 
+the four leaves. At fixed $\xi$ the same four frequencies move apart as $W$ increases. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%---------------------------------------------------------------------------------------
+%---------------------------------------------------------------------------------------
+%---------                                                                 -------------
+%---------                    A  P  P  E  N  D  I  X                       -------------
+%---------                                                                 -------------
+%---------------------------------------------------------------------------------------
+%---------------------------------------------------------------------------------------
+
 
 
 \newpage
@@ -481,35 +547,94 @@ hypothesis would be in a
 \newpage
 \section{Classical Hamiltonian of Bosonic Single-impurity Anderson Model}
 \label{app:classical_hamiltonian}
-The classical counterpart of the Hamiltonian in Eq.~\eqref{eq:quantum-hamiltonian} 
-is obtained  by identifying quadrature operator as a canonical position and 
-momentum; i.e., for an annihilation operator $a$
+\subsection{Classical Hamiltonian and Action-angle Variable}
+The classical counterpart of Eq.~\eqref{eq:quantum-hamiltonian} is obtained by identifying 
+the quadratures as canonical position and momentum. For an annihilation operator $a_j$, 
+the corresponding complex amplitude is $\alpha_j=(q_j+ip_j)/\sqrt{2}$. At the operator level
+the quadratures satisfy
+\begin{equation*}
+ a_j=\frac{\hat q_j+i\hat p_j}{\sqrt{2}},\qquad
+ a_j^\dagger a_j=\frac{\hat q_j^2+\hat p_j^2+i[\hat q_j,\hat p_j]}{2}.
+\end{equation*}
+If we only consider normal ordered quantum Hamiltonian is normal ordered to avoid ordering
+ambiguity, its coherent-state symbol is obtained by replacing $a_j$ and $a_j^\dagger$ with 
+$\alpha_j$ and $\alpha_j^*$, respectively. The normal-ordered Kerr term gives 
+$a_m^{\dagger 2}a_m^2\rightarrow |\alpha_m|^4$. In quadratures the classical Hamiltonian is
+\begin{equation*}
+ H_{\mathrm{cl}} =\frac{K}{8}(q_m^2+p_m^2)^2 
+ +\sum_{i=1}^{n_s}\frac{\delta_i}{2}(q_{s_i}^2+p_{s_i}^2) 
+ +g\sum_{i=1}^{n_s}(q_m q_{s_i}+p_m p_{s_i}).
+\end{equation*}
 
+The canonical action--angle coordinates of a single harmonic oscaillator are~\cite{goldsteinclassicalmechanics}
+\begin{equation*}
+ q_j=\sqrt{2I_j}\cos\theta_j,\qquad
+ p_j=-\sqrt{2I_j}\sin\theta_j.
+\end{equation*}
+Equivalently,
+$z_j=\sqrt{I_j}\exp(-i\theta_j)$. In this coordinage, the Hamiltonian is expressed as
+\begin{equation}
+ H_{\mathrm{cl}}
+ =\frac{K}{2}I_m^2
+ +\sum_{i=1}^{n_s}\delta_i I_{s_i}
+ +2g\sum_{i=1}^{n_s}\sqrt{I_m I_{s_i}}\cos(\theta_{s_i}-\theta_m).\label{eq:classical-hamiltonian}
+\end{equation}
+
+Now, define the common phase $\Theta=\theta_m$ and the relative phases 
+$\phi_i=\theta_{s_i}-\Theta$. Then 
+\begin{equation*}
+ I_m d\theta_m+\sum_{i=1}^{n_s}I_{s_i} d\theta_{s_i}
+   =I_{\mathrm{tot}} d\Theta+\sum_{i=1}^{n_s} I_{s_i}d\phi_i
+\end{equation*}
+As a common phase shift is cyclic, the corresponding conjugate quantity $I_\mathrm{tot}$
+is conserved. This is also revealed in a quantum Hamiltonian, as the quantum counterpart of
+$I_\mathrm{tot}$ is the the total number operator
+$\hat N=m^\dagger m+\sum_i s_i^\dagger s_i$, which is conserved. Therefore, in the main 
+calculation we set $I_{\mathrm{tot}}=3$ to match the $N=3$ spectrum. In this case, note that
+the central action is $I_m=3-\sum_i I_{s_i}$ and four leaf actions and relative phases specify 
+the reduced system wherever the angles are defined. The four relative phases continue to evolve 
+under the Hamiltonian.
+
+
+\subsection{Numerical Calculation of Classical Dynamics}
+To calculate classical trajectory, we use complex number $z_j=\sqrt{I_j}\exp(-i\theta_j)$.
+Specifically, as 
 \begin{align*}
-a = \frac{q+ip}{\sqrt{2}} \rightarrow a^\dagger a = \frac{q^2+p^2+i[q, p]}{2}
+gz_m^* z_s + c.c &= \operatorname{Re}[g\sqrt{I_m I_s}e^{i(\theta_m-\theta_s)}] \\
+&= 2g\sqrt{I_m I_s}\cos{(\theta_m-\theta_s)}
+\end{align*}
+and $I_i = z_i^* z_i$, the classical hamiltonian in equation~\eqref{eq:classical-hamiltonian}
+can be expressed as
+\begin{align*}
+H = \begin{pmatrix}
+z_m^* & \vec{z_i}^\dagger
+\end{pmatrix}
+\begin{pmatrix}
+0 & g_i \\
+g_i & \delta_i
+\end{pmatrix}
+\begin{pmatrix}
+z_m\\
+\vec{z_i}
+\end{pmatrix} + \frac{K}{2}|z_m|^2
+\end{align*}
+. As $\{z, z^*\} = -i$, the equation of motion is
+\begin{align*}
+\dot{z_m} &= \{z_m, H\} = -i K |z_m|^2 z_m -ig\sum_i z_i\\
+\dot{z_i} &= \{z_i, H\} = -i\delta_i z_i -ig z_m
 \end{align*}
 
-If we regard normal ordered Hamiltonian to remove ordering ambiguity,
 
-\begin{align*}
-    H_\mathrm{classial}(q, p) = \frac{K}{8}(q_m^2+p_m^2)^2 
-    +\sum_i\frac{\delta_i}{2}(q_i^2+p_i)^2+ \sum_i g_i(q_mq_{s_i}+p_mp_{s_i})
-\end{align*}
-In an action-angle variable, following the result from 
-Ref.~\cite{goldsteinclassicalmechanics}, we can define the action-angle variable 
-as
-\begin{align*}
-    &q_i = \sqrt{2I_i}\cos(\theta_i)\\
-    &p_i = -\sqrt{2I_i}\sin(\theta_i)
-\end{align*}
-such that
 
-\begin{align*}
-    H_\mathrm{classial}(q, p) = \frac{K}{2}I_m^2 
-    + \sum_i\delta_iI_i
-    +\sum_i 2g_i\sqrt{I_m I_i}\cos{(\theta_m - \theta_i)}
-\end{align*}
 
+
+%---------------------------------------------------------------------------------------
+%---------------------------------------------------------------------------------------
+%---------                                                                 -------------
+%---------               B  I  B  L  I  O  G  R  A  P  H  Y                -------------
+%---------                                                                 -------------
+%---------------------------------------------------------------------------------------
+%---------------------------------------------------------------------------------------
 
 
 \newpage
