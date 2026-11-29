@@ -1,5 +1,13 @@
 \documentclass[12pt,letterpaper]{article}
-\usepackage{amsmath,amssymb,graphicx,verbatim,hyperref}
+\usepackage{amsmath,amssymb,graphicx,verbatim,hyperref,amsthm}
+\usepackage{framed}
+% ----------------For theorem and claims
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{claim}{Claim}
+\newenvironment{mybox}[1][]{\begin{framed}\noindent\textbf{#1} }{\end{framed}}
+%----------------------------------
+
 
 \hypersetup{
     colorlinks=true,
@@ -40,7 +48,7 @@ follow the statistics of Gaussian orthogonal/unitary ensemble (GOE/GUE). In addi
 Berry--Tabor conjecture claims that classically integrable, the energy level statistics 
 should follow Poissonian statistics \cite{dalessio2016, bohigas1984}. 
 
-In this paper, motivated by the BGS/Berry-Tabor conjecture, we study the classical and 
+In this paper, motivated by the BGS and Berry-Tabor conjecture, we study the classical and 
 quantum chaos of a bosonic single-impurity Anderson model\cite{lee2007}, which 
 comprises a single bosonic impurity mode coupled to a multiple leaf bosonic modes. 
 To investigate the classical chaos, the maximal Lyapunov exponent of the classical 
@@ -162,6 +170,7 @@ $$
 $$
 . This can be derived as follows.
 
+\begin{proof}
 ($\Rightarrow$) Let infinite time average of $f(x)$ be $f^*(x)$. Then $f^*(\Phi_s(x)) = f^*(x)$ 
 as the the diverging denominator make error 0. Thus, $E_c = \{x \mid f^*(x) = c\}$ is 
 time-invariant as shown above, and concomitantly, by ergodicity, $\mu(E_c)$ is 1 or 0. 
@@ -180,6 +189,7 @@ Then $\mu(E) = \mu(E)^2$ such that it is either 0 or 1.
 Also, note that mixing is stronger constraint than ergodicity. 
 If the system is mixing, then it means the system is ergodic. 
 But as shown above, the converse is not true.
+\end{proof}
 
 \subsection{Classical Chaos}
 Actually, and surprisingly, there is no single, universally agreed-upon definition of 
@@ -207,34 +217,139 @@ Now classify manifold based on whether trajectory exponentially converges
 $\lambda_\mathrm{max}$ requires $\lambda_i<0$ for some $i$ due to volume 
 conservation, 
 \end{comment}
+\newpage
+\section{Introduction to Quantum Chaos}\label{app:quantum_chaos}
 
-\section{The link between quantum chaos and classical chaos}\label{app:quantum_chaos}
-
-\subsection{BGS/Berry-Tabor Conjecture}
+\subsection{BGS Conjecture}
 
 The conjecture states that if system is classically chaotic, then the 
 quantized hamiltonian should follow the statistics suggested by GOE/GUE ensemble  
-\cite{dalessio2016, bohigas1984}. Also, if system is 
-classically non-chaotic, the quantized hamiltonian should show Poissonian statistics". 
+\cite{dalessio2016, bohigas1984}. 
 
-To elaborate, the exact statement of BGS conjecture is that 
-meaning of statistics of Hamiltonian is not straightforward, as the Hamiltonian is
-a fixed quantity.
+Although the statement sounds simple, the actual statement is more subtle. This is because
+the conjecture is about a single chaotic Hamiltonian, whose stattistics is subtle to define.
+Te actual statement of BGS conjecture is as follows. 
 
+\begin{mybox}[BGS Conjecture.]
+    For a quantum system whose classical counterpart is chaotic, the unfolded energy spectrum
+    for a irreducible symmetry sectorhas the same local spectral fluctuation statistics 
+    as a random matrix from the appropriate Gaussian random matrix emsemble in the 
+    semiclassical limit.
+\end{mybox}
+
+ The appropriate ensemble is determined by symmetries of the system. Specifically
+ \begin{itemize}
+    \item if the system has time reversal symmetry, the appropriate ensemble is GOE/GSE;
+    \item if the system has no time reversal symmetry, the appropriate ensemble is GUE.
+ \end{itemize} 
+ When there is a intenal symmtery such as spin, the GSE could be the appropriate ensemble.
+ Otherwise, the appropriate ensemble is GOE. In this paper, we only consider the case of GOE,
+ as the system has time reversal symmetry and no internal symmetry. 
+
+Meanwhile, the conjecture requires ``unfolded energy spectrum", which makes the application of the
+conjecture nontrivial. The physical intuition behind the unfolding is that the conjecture
+deals with the local fluctuation of the energy spectrum, so the global density of states 
+should be removed. The unfolding is done by the following procedure. 
+First, the microscopic density of states and the corresponding culumative density of states 
+are defined as
+\begin{align*}
+\rho(E) &= \sum_n \delta(E - E_n)\\
+N(E) &= \sum_n \Theta(E - E_n) = \int_{-\infty}^E \rho(E') dE'
+\end{align*}
+Second, the cumulative density of states is decomposed into a smooth part and a fluctuating 
+part,
+\begin{align*}
+N(E) = \bar{N}(E) + N_\mathrm{fluc}(E)
+\end{align*}
+Third, define the unfolding map as 
+\begin{align*}
+\tilde{E}_n = \bar{N}(E_n)
+\end{align*}
+Althogh this procedure looks handwavy and ad hoc, it is motivated by the
+semiclassical ($\hbar\rightarrow 0$) Gutzwiller trace formula 
+\cite{gutzwiller1971} as
+\begin{align*}
+\rho(E) \simeq \bar{\rho}(E) + \sum_p A_p(E)\cos\left(\frac{S_p(E)}{\hbar} - \frac{\pi}{2}\mu_p\right)
+\end{align*}
+
+Having defined the unfolding, the conjecture states that the local fluctuation of the 
+unfolded follows the statistics of random matrix ensemble. Consiering GOE as an example,
+the probability measure of the $N\times N$ real symmetric matrix $H$ is defined as
+\begin{align*}
+    d\mu(H) = \frac{1}{Z_N}\exp{-\frac{N}{4}\mathrm{Tr} M^2} dM
+\end{align*}
+The unfolded energy spectrum is defined by the ensemble-averaged counting function of 
+eigenvalues $\lambda_i(M)$, which is defined as 
+\begin{align*}
+N_M(E)&\equiv \sum_{i=1}^N \Theta(E - \lambda_i(M))\\
+\bar{N}(E) &\equiv \mathbb{E}_\mathrm{GOE}[N_M(E)] = \int d\mu(M) N_M(E)
+\end{align*}
+The unfolding map for the GOE is then defined as
+\begin{align*}
+\tilde{\lambda}_i(M) = \bar{N}(\lambda_i(M))
+\end{align*}
+
+The BGS conjecture states that the local spectral fluctuation statistics of the unfolded 
+physical spectrum $\{\tilde{E}_n\}$, obtained by averaging over an appropriate energy window, converge in the semiclassical limit to
+those of the unfolded GOE spectrum $\{\tilde{\lambda}_i(M)\}$ in the bulk of the spectrum
+in the large-$N$ limit, obtained by ensemble averaging.
+
+\subsection{Berry-Tabor Conjecture}
+The Berry-Tabor conjecture states that if the system is classically integrable, the 
+quantized hamiltonian should show Poissonian statistics. The precise statement is analogous
+to the BGS conjecture in a sense that it is about the local fluctuation of the unfolded 
+spectrum. 
+\begin{mybox}[Berry-Tabor Conjecture.]
+    For a quantum system whose classical counterpart is integrable, the unfolded energy 
+    spectrum for a irreducible symmetry sector has the same local spectral fluctuation 
+    statistics as a Poisson process in the semiclassical limit.
+\end{mybox}
+
+\subsection{Gap Ratio and Wigner Dyson and Poisson Distribution }
+The unfolding requires a nontrivial procedure, and it is often difficult to do in practice.
+The necessity of the unfolding is circumvented by using the gap ratio, which is defined as
+\begin{align*}
+r_n = \frac{\min(\delta_n, \delta_{n-1})}{\max(\delta_n, \delta_{n-1})}
+\end{align*}
+where $\delta_n = E_{n+1} - E_n$ is the $n$-th energy gap. 
+The reason why the gap ratio is useful is because it does not require unfolding yet gives the
+essentially same statistics as the unfolded gap ratio. 
+\begin{proof}
+suppose the unfolded energy spectrum is $\tilde{E}_n = \bar{N}(E_n)$. Then the energy 
+difference in the unfolded spectrum is expressed as 
+\begin{align*}
+s_n &= \tilde{E}_{n+1} - \tilde{E}_n = \bar{N}(E_{n+1}) - \bar{N}(E_n)\\
+& =\int^{E_{n+1}}_{E_n} \bar{\rho}(E)dE 
+\end{align*}
+By mean value theorem, there exists $E_n^* \in (E_n, E_{n+1})$ such that
+\begin{align*}
+    s_n = \bar{\rho}(E_n^*)\delta_n
+\end{align*}
+So, the ratio of the unfolded energy spectrum is
+\begin{align*}
+\tilde{r}_n &= \frac{\bar{\rho}(E_n^*)\delta_n}{\bar{\rho}(E_{n-1}^*)\delta_{n-1}}\\
+&= \frac{\delta_n}{\delta_{n-1}}
+\end{align*}
+provided that the smooth density does not change much in the energy window of interest.
+\end{proof}
+The derived gap ratio distribution for GOE and Poissonian statistics are as follows\cite{dalessio2016}.
+\begin{align*}
+P_\mathrm{GOE}(r) &= \frac{27}{4}\frac{r + r^2}{(1+r+r^2)^{5/2}}\\
+P_\mathrm{Poisson}(r) &= \frac{2}{(1+r)^2}
+\end{align*}
 
 \subsection{Chaotic Eigenfunction}
-Although there is no formal proof of the BGS/Berry-Tabor conjecture, there is a heuristic 
-argument based on the notion of integrability and randomness. The argument is that
-if the system is classically integrable with a set of conserved quantities, then if the
-perturbation commutes with the conserved quantities, then the perturbation does not 
-mix the degenerate subspace. On the other hand, if there is no such quantities, then
-in a thermodyanamic limit the perturbation strength $(\mid V_{nm}\mid)/(E_n - E_m)\sim e^{S/2}$,
+Although there is no formal proof on the relation between the BGS/Berry-Tabor conjecture,
+and the eigenvector statistics, there is a heuristic argument based on the notion of 
+integrability and randomness. The argument is thatif the system is classically integrable 
+with a set of conserved quantities, then if the perturbation commutes with the conserved 
+quantities, then the perturbation does not mix the degenerate subspace. On the other hand, 
+if there is no such quantities, then in a thermodyanamic limit the perturbation strength 
+$(\mid V_{nm}\mid)/(E_n - E_m)\sim e^{S/2}$,
 as by completeness $\sum_m |V_nm| \sim 1$. This suggests that except for the fine-tuned
 basis, the eigenstate of a random matrix is essentiallyu a random vector with 
 normalization constraints, and concomitantly, the eigenstate of a chaotic system is 
 also a random normalized vector.
-
-
 
 
 \subsection{Eigenstate Thermalization Hypothesis}
