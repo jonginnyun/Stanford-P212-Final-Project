@@ -610,9 +610,16 @@ H = \begin{pmatrix}
 z_m^* & \vec{z_i}^\dagger
 \end{pmatrix}
 \begin{pmatrix}
-0 & g_i \\
-g_i & \delta_i
+0 & \vec{g_i} \\
+\vec{g_i}^\dagger & \delta_i
 \end{pmatrix}
+\begin{pmatrix}
+z_m\\
+\vec{z_i}
+\end{pmatrix} + \frac{K}{2}|z_m|^2\equiv \begin{pmatrix}
+z_m^* & \vec{z_i}^\dagger
+\end{pmatrix}
+H_\mathrm{free}
 \begin{pmatrix}
 z_m\\
 \vec{z_i}
@@ -623,7 +630,52 @@ z_m\\
 \dot{z_m} &= \{z_m, H\} = -i K |z_m|^2 z_m -ig\sum_i z_i\\
 \dot{z_i} &= \{z_i, H\} = -i\delta_i z_i -ig z_m
 \end{align*}
+, or equivalently, 
+\begin{align*}
+\frac{d}{dt}\begin{pmatrix}
+    z_m\\
+    \vec{z_i}
+\end{pmatrix}
+= -i\begin{pmatrix}
+K|z_m|^2 & 0\\
+0 & 0
+\end{pmatrix}\begin{pmatrix}
+    z_m\\
+    \vec{z_i}
+\end{pmatrix}
+-i\begin{pmatrix}
+0 & \vec{g_i} \\
+\vec{g_i}^\dagger & \delta_i
+\end{pmatrix}\begin{pmatrix}
+    z_m\\
+    \vec{z_i}
+\end{pmatrix}
+\end{align*}
 
+
+The dynamical process during $dt$ is therefore separated into the linear part evolved by 
+$H_\mathrm{free}$ and the nonlinear `kick back' due to Kerr. Thus, in the numerics, we approximate
+\begin{align*}
+\begin{pmatrix}
+    z_m(t+\Delta t)\\
+    \vec{z_i}(t+\Delta t)
+\end{pmatrix}
+\approx& 
+\begin{pmatrix}
+    z_m(t)\\
+    \vec{z_i}(t)
+\end{pmatrix}-i\Delta t\begin{pmatrix}
+K|z_m|^2 & 0\\
+0 & 0
+\end{pmatrix}\begin{pmatrix}
+    z_m\\
+    \vec{z_i}
+\end{pmatrix}
+-i\Delta t H_\mathrm{free}\begin{pmatrix}
+    z_m\\
+    \vec{z_i}
+\end{pmatrix}
+\end{align*}
 
 
 
