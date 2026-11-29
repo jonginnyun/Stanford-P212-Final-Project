@@ -104,6 +104,8 @@ ergodic. Also, as mixing is regarded as an engine for thermalization in most cas
 theorem that ``strong global chaos" results in mixing, the core causal chain the 
 physicists often have is that if system has strong global chaos, it is mixing, 
 and therefore the system is ergodic and thermalizes.
+% Review note: State a precise hypothesis for mixing. The Anosov-Sinai
+% theorem discussed below establishes ergodicity under its stated assumptions.
 \subsection{Microcanonical Average}
 
 The ``postulate of equal a priori probability" states the probability measure is 
@@ -115,6 +117,9 @@ $$
 
 \subsection{Ergodicity}
 
+% Review note: For each integrable observable, Birkhoff gives equality
+% with the ensemble average for \mu_E-almost every initial point of an
+% ergodic system. See https://doi.org/10.1073/pnas.17.2.656.
 The system is ergodic if ``the long-time average of an observable with any initial state is 
 identical to the ensemble average. So, in terms of flow $\Phi_t(x_0): X\times T\rightarrow X$, 
 $$
@@ -126,6 +131,10 @@ The formal definition is ``Time invariant subset of phase space should have a me
 0 or 1." This indicates there should be only one invariant set with nontrivial probability 
 measure. This is tied with integrability, as integrable system has invariant sets with 
 non-zero measure so it means they are not ergodic. 
+% Review note: An invariant set rules out ergodicity when its measure is
+% strictly between zero and one. The entire shell has measure one.
+% For a conserved quantity that varies on the shell and is not almost
+% everywhere constant, use a sublevel set with intermediate measure.
 Thus, this results in 
 $$
 \lim_{T\rightarrow \infty} \frac{1}{T}\int^{T}_0 A(\Phi_t(x_0))dt =  \lim_{T\rightarrow \infty} \frac{1}{T}\int^{T}_0 \int_{\Gamma_E}A(x)d\mu_E(x)dt = A_\mathrm{thermal}
@@ -207,6 +216,14 @@ The system is ``globally chaotic" if
 $\lambda_\mathrm{max}(x)>0 \forall x\in \Gamma_E$. 
 The claim is that if the system is ``globally chaotic", 
 the system is ergodic. This is proven by Hopf argument, which is out of scope.
+% Review note: A positive maximal Lyapunov exponent at every point does
+% not imply ergodicity. Two uncoupled geodesic flows on closed surfaces
+% of constant negative curvature have an unstable direction everywhere
+% on a positive total-energy shell, while each subsystem energy remains
+% conserved. A C^2 Anosov flow on a compact connected manifold that
+% preserves smooth volume is ergodic for that volume. See Burns and
+% Wilkinson, pp. 451-452:
+% https://annals.math.princeton.edu/wp-content/uploads/annals-v171-n1-p09-p.pdf
 \begin{comment}
 Proof (Hopf Argument): Suppose the system is non-ergodic. Then necessarily 
 there should be an invariant set $V$ for which $\mu(V)\in (0, 1)$. Then by 
