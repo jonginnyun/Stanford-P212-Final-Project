@@ -7,8 +7,6 @@
 \newtheorem{claim}{Claim}
 \newenvironment{mybox}[1][]{\begin{framed}\noindent\textbf{#1} }{\end{framed}}
 %----------------------------------
-
-
 \hypersetup{
     colorlinks=true,
     linkcolor=blue,
@@ -48,7 +46,7 @@ follow the statistics of Gaussian orthogonal/unitary ensemble (GOE/GUE). In addi
 Berry--Tabor conjecture claims that classically integrable, the energy level statistics 
 should follow Poissonian statistics \cite{dalessio2016, bohigas1984}. 
 
-In this paper, motivated by the BGS and Berry-Tabor conjecture, we study the classical and 
+In this paper, motivated by the BGS and Berry--Tabor conjecture, we study the classical and 
 quantum chaos of a bosonic single-impurity Anderson model\cite{lee2007}, which 
 comprises a single bosonic impurity mode coupled to a multiple leaf bosonic modes. 
 To investigate the classical chaos, the maximal Lyapunov exponent of the classical 
@@ -311,12 +309,12 @@ physical spectrum $\{\tilde{E}_n\}$, obtained by averaging over an appropriate e
 those of the unfolded GOE spectrum $\{\tilde{\lambda}_i(M)\}$ in the bulk of the spectrum
 in the large-$N$ limit, obtained by ensemble averaging.
 
-\subsection{Berry-Tabor Conjecture}
-The Berry-Tabor conjecture states that if the system is classically integrable, the 
+\subsection{Berry--Tabor Conjecture}
+The Berry--Tabor conjecture states that if the system is classically integrable, the 
 quantized hamiltonian should show Poissonian statistics. The precise statement is analogous
 to the BGS conjecture in a sense that it is about the local fluctuation of the unfolded 
 spectrum. 
-\begin{mybox}[Berry-Tabor Conjecture.]
+\begin{mybox}[Berry--Tabor Conjecture.]
     For a quantum system whose classical counterpart is integrable, the unfolded energy 
     spectrum for a irreducible symmetry sector has the same local spectral fluctuation 
     statistics as a Poisson process in the semiclassical limit.
@@ -356,18 +354,78 @@ P_\mathrm{Poisson}(r) &= \frac{2}{(1+r)^2}
 \end{align*}
 
 \subsection{Chaotic Eigenfunction}
-Although there is no formal proof on the relation between the BGS/Berry-Tabor conjecture,
-and the eigenvector statistics, there is a heuristic argument based on the notion of 
-integrability and randomness. The argument is thatif the system is classically integrable 
-with a set of conserved quantities, then if the perturbation commutes with the conserved 
-quantities, then the perturbation does not mix the degenerate subspace. On the other hand, 
-if there is no such quantities, then in a thermodyanamic limit the perturbation strength 
-$(\mid V_{nm}\mid)/(E_n - E_m)\sim e^{S/2}$,
-as by completeness $\sum_m |V_nm| \sim 1$. This suggests that except for the fine-tuned
-basis, the eigenstate of a random matrix is essentiallyu a random vector with 
-normalization constraints, and concomitantly, the eigenstate of a chaotic system is 
-also a random normalized vector.
 
+Aforementioned BGS/Berry--Tabor conjectures is about eigenvalue statistics and thus do not 
+determine eigenvector statistics. Nonetheless, there is a heuristic argument based 
+on the notion of integrability and randomness\cite{dalessio2016}.
+
+The argument states that if an integrable quantum system has a set of commuting conserved 
+quantities, and the perturbation commutes with those quantities, then the perturbation 
+does not mix states with different conserved quantum numbers. More explicitly, let
+$H|n\rangle=E_n|n\rangle$ and $Q_a|n\rangle=q_a(n)|n\rangle$, where $[H,Q_a]=0$.
+For a perturbation $H+gV$, if $[Q_a,V]=0$, then
+\begin{align*}
+(q_a(m)-q_a(n))V_{mn}=0,
+\end{align*}
+
+where $V_{mn}=\langle m|V|n\rangle$. So states with different values of any conserved 
+quantity cannot mix through this perturbation. However, this does not prohibit mixing 
+between states that have the same values of all thesequantities.
+
+On the other hand, within a fixed symmetry sector of a chaotic many-body system, 
+nearby eigenstates can be very sensitive to a small perturbation. 
+To see the expected scaling, let $D_E=e^{S(E)}$ be the number of states in an energy window 
+of fixed width $W$. The mean level spacing in the window is
+\begin{align*}
+\delta E_\mathrm{level}\sim \frac{W}{D_E}=W e^{-S(E)}
+\end{align*}
+
+. By completeness, for a Hermitian perturbation,
+\begin{align*}
+\sum_{m\neq n}|V_{mn}|^2 = \langle n|V^2|n\rangle-|V_{nn}|^2
+\end{align*}
+, which is usually bounded. Therefore, a typical matrix element has the size 
+$|V_{mn}|\sim e^{-S(E)/2}$, up to a prefactor that does not grow exponentially with system size.
+Therefore, for neighboring levels, the perturbative mixing parameter scales as
+\begin{align*}
+\frac{|gV_{mn}|}{|E_n-E_m|}
+\sim |g|e^{S(E)/2}
+\end{align*}
+. This suggests that even a small fixed perturbation can strongly mix nearby eigenstates 
+in the thermodynamic limit. However, the assumption that the weight is spread over 
+exponentially many states is additional; it does not follow from completeness alone. 
+So this estimate motivates sensitivity to perturbations, but itdoes not prove 
+random-vector statistics.
+
+For GOE/GUE matrices, the eigenvector statement follows directly from the orthogonal/unitary 
+invariance of the ensemble. In a fixed basis chosen independently of the sampled matrix, 
+an eigenvector is a uniformly random normalized vector. For a physical chaotic system, 
+a random-vector description is an additional physical approximation. The components may be 
+modeled as random fluctuations with an envelope that retains the energy dependence and 
+other physical constraints.
+
+Accepting the above random eigenvector argument, we can model the chaotic eigenfunction
+as a random unit vector such that 
+\begin{align*}
+\frac{1}{D^2}\sum_{m,n}(\psi_i^m)^*(\psi_j^n) = \frac{1}{D}\delta_{mn}\delta_{ij}
+\end{align*}
+where $m$, $n$ denotes the eigenstate index, $i$, $j$ the matrix index, and $D$ the hilbert
+space dimension \cite{dalessio2016}. 
+Thus, it can be written that
+\begin{align*}
+\sum_{m,n}{|O_{mn}|^2} - |\sum_{m,n}{O_{mn}}|^2
+= \sum_i O_i^2 \sum_{m,n}{|\psi_i^m|^2 |\psi_i^n|^2}
+= \frac{1}{\mathcal{D}}\sum_{i}{O_i^2}.
+\end{align*}
+. This gives the variance of $O_{mn}$ for a given random matrix. Also, for a diagonal component,
+\begin{align*}
+\frac{1}{D}\sum_{m}O_{mm} = \frac{1}{D}\sum_{i}O_i
+\end{align*}
+such that
+\begin{align*}
+O_{mn}\approx \frac{1}{D}\sum_{i}O_i \delta_{mn} + \sqrt{\frac{1}{\mathcal{D}}\sum_{i}O_i^2} R_{nm}
+\end{align*}
+, where $R_{mn}$ is the random variable related to the corresponding matrix ensemble.
 
 \subsection{Eigenstate Thermalization Hypothesis}
 
@@ -413,6 +471,7 @@ $\sum_{m\neq n}|O_{mn}|^2(E_m - E_n)^2$. So, this roughly reveals the distributi
 of $O_{mn}$ on energy difference $E_m - E_n$ gives the time corelation. So one natural 
 hypothesis would be in a 
 
+\newpage
 \section{Classical Hamiltonian of Bosonic Single-impurity Anderson Model}
 \label{app:classical_hamiltonian}
 The classical counterpart of the Hamiltonian in Eq.~\eqref{eq:quantum-hamiltonian} 
