@@ -35,6 +35,7 @@ this repo. HumanThis file is for the things we otherwise re-explain at the start
   - (for code base) hierarchy/dependency flow diagram
 
 ## Code
+- The code directory is `Numerics\`
 - The user prioritizes human redability in terms of coding. Specifically,
   1. Each class must be under 200~300 lines. 
   2. The user does not prefer to use myopic/unconventional methods in numpy.
