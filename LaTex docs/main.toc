@@ -1,0 +1,36 @@
+\contentsline {section}{\numberline {1}Introduction}{3}{section.1}%
+\contentsline {section}{\numberline {2}Methods}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Bosonic Single-impurity Anderson Model}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Calculation of Lyapunov Exponent}{5}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Level spacing distribution and adjacent-gap ratio}{7}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Numerical Verification of ETH}{7}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Calculation of Adiabatic Gauge Potential}{8}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Results and Discussion}{9}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Lyapunov Exponent and Classical Chaos}{9}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Comparison of Classical and Quantum Chaos}{10}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Investigation of ETH}{13}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Adiabatic Gauge Potential}{15}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Conclusion}{17}{section.4}%
+\contentsline {section}{\numberline {A}Classical Chaos and Ergodicity}{18}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}Microcanonical Average}{18}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}Ergodicity}{18}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.3}Typicality}{19}{subsection.A.3}%
+\contentsline {subsection}{\numberline {A.4}Thermalization}{19}{subsection.A.4}%
+\contentsline {subsection}{\numberline {A.5}Mixing}{19}{subsection.A.5}%
+\contentsline {subsection}{\numberline {A.6}Classical Chaos}{20}{subsection.A.6}%
+\contentsline {subsection}{\numberline {A.7}Global Chaos and Ergodicity}{20}{subsection.A.7}%
+\contentsline {section}{\numberline {B}Introduction to Quantum Chaos}{22}{appendix.B}%
+\contentsline {subsection}{\numberline {B.1}BGS Conjecture}{22}{subsection.B.1}%
+\contentsline {subsection}{\numberline {B.2}Berry--Tabor Conjecture}{24}{subsection.B.2}%
+\contentsline {subsection}{\numberline {B.3}Gap Ratio and Wigner Dyson and Poisson Distribution }{24}{subsection.B.3}%
+\contentsline {subsection}{\numberline {B.4}Chaotic Eigenfunction}{25}{subsection.B.4}%
+\contentsline {subsection}{\numberline {B.5}Eigenstate Thermalization Hypothesis}{27}{subsection.B.5}%
+\contentsline {section}{\numberline {C}Classical Hamiltonian of Bosonic Single-impurity Anderson Model}{29}{appendix.C}%
+\contentsline {subsection}{\numberline {C.1}Classical Hamiltonian and Action-angle Variable}{29}{subsection.C.1}%
+\contentsline {subsection}{\numberline {C.2}Numerical Calculation of Classical Dynamics}{30}{subsection.C.2}%
+\contentsline {section}{\numberline {D}Quantum Geometric Tensor and Adiabatic Gauge Potential}{31}{appendix.D}%
+\contentsline {subsection}{\numberline {D.1}Change of an Eigenstate and Quantum Geometric Tensor}{31}{subsection.D.1}%
+\contentsline {subsection}{\numberline {D.2}Regularized AGP and the Metric}{31}{subsection.D.2}%
+\contentsline {section}{\numberline {E}AI Statement}{33}{appendix.E}%
+\contentsline {subsection}{\numberline {E.1}Human-Written AI Statement}{33}{subsection.E.1}%
+\contentsline {subsection}{\numberline {E.2}AI's Summary of AI Usage}{33}{subsection.E.2}%
