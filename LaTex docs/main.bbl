@@ -76,10 +76,21 @@ John Banks, Jeffrey Brooks, Grant Cairns, Gary Davis, and Peter Stacey.
 \newblock On devaney's definition of chaos.
 \newblock {\em The American mathematical monthly}, 99(4):332--334, 1992.
 
+\bibitem{burns2010ergodicity}
+Keith Burns and Amie Wilkinson.
+\newblock On the ergodicity of partially hyperbolic systems.
+\newblock {\em Annals of Mathematics}, pages 451--489, 2010.
+
 \bibitem{gutzwiller1971}
 Martin~C Gutzwiller.
 \newblock Periodic orbits and classical quantization conditions.
 \newblock {\em Journal of Mathematical Physics}, 12(3):343--358, 1971.
+
+\bibitem{atas2013}
+Yasar~Y Atas, Eugene Bogomolny, Olivier Giraud, and Guillame Roux.
+\newblock Distribution of the ratio of consecutive level spacings in random
+  matrix ensembles.
+\newblock {\em Physical review letters}, 110(8):084101, 2013.
 
 \bibitem{goldsteinclassicalmechanics}
 Herbert Goldstein.

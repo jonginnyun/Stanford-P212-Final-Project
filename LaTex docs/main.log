@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.20)  1 DEC 2026 11:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.10.20)  1 DEC 2026 13:14
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -318,67 +318,72 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
 
 {C:/Users/keoha/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}] [2] [3] [4] [5]
-<figures/classical_map.pdf, id=231, 386.64452pt x 166.22101pt>
+<figures/classical_map.pdf, id=228, 386.64452pt x 166.22101pt>
 File: figures/classical_map.pdf Graphic file (type pdf)
 <use figures/classical_map.pdf>
-Package pdftex.def Info: figures/classical_map.pdf  used on input line 244.
+Package pdftex.def Info: figures/classical_map.pdf  used on input line 245.
 (pdftex.def)             Requested size: 390.0pt x 167.67136pt.
-<figures/classical_convergence.pdf, id=234, 386.64452pt x 166.22101pt>
+<figures/classical_convergence.pdf, id=231, 386.64452pt x 166.22101pt>
 File: figures/classical_convergence.pdf Graphic file (type pdf)
 <use figures/classical_convergence.pdf>
-Package pdftex.def Info: figures/classical_convergence.pdf  used on input line 274.
+Package pdftex.def Info: figures/classical_convergence.pdf  used on input line 275.
 (pdftex.def)             Requested size: 390.0pt x 167.67136pt.
  [6] [7 <./figures/classical_map.pdf> <./figures/classical_convergence.pdf>]
-<figures/level_statistics.pdf, id=300, 621.52202pt x 361.35pt>
+<figures/level_statistics.pdf, id=298, 621.52202pt x 361.35pt>
 File: figures/level_statistics.pdf Graphic file (type pdf)
 <use figures/level_statistics.pdf>
-Package pdftex.def Info: figures/level_statistics.pdf  used on input line 293.
+Package pdftex.def Info: figures/level_statistics.pdf  used on input line 294.
 (pdftex.def)             Requested size: 390.0pt x 226.74745pt.
  [8 <./figures/level_statistics.pdf>]
-<figures/gap_ratio_map.pdf, id=329, 386.64452pt x 180.675pt>
+<figures/gap_ratio_map.pdf, id=327, 386.64452pt x 180.675pt>
 File: figures/gap_ratio_map.pdf Graphic file (type pdf)
 <use figures/gap_ratio_map.pdf>
-Package pdftex.def Info: figures/gap_ratio_map.pdf  used on input line 315.
+Package pdftex.def Info: figures/gap_ratio_map.pdf  used on input line 316.
 (pdftex.def)             Requested size: 390.0pt x 182.25146pt.
-<figures/chaos_comparison.pdf, id=331, 386.64452pt x 166.22101pt>
+<figures/chaos_comparison.pdf, id=329, 386.64452pt x 166.22101pt>
 File: figures/chaos_comparison.pdf Graphic file (type pdf)
 <use figures/chaos_comparison.pdf>
-Package pdftex.def Info: figures/chaos_comparison.pdf  used on input line 335.
+Package pdftex.def Info: figures/chaos_comparison.pdf  used on input line 336.
 (pdftex.def)             Requested size: 390.0pt x 167.67136pt.
  [9 <./figures/gap_ratio_map.pdf>]
-<figures/eth_deviation_map.pdf, id=379, 386.64452pt x 166.22101pt>
+<figures/eth_deviation_map.pdf, id=377, 386.64452pt x 166.22101pt>
 File: figures/eth_deviation_map.pdf Graphic file (type pdf)
 <use figures/eth_deviation_map.pdf>
-Package pdftex.def Info: figures/eth_deviation_map.pdf  used on input line 361.
+Package pdftex.def Info: figures/eth_deviation_map.pdf  used on input line 362.
 (pdftex.def)             Requested size: 390.0pt x 167.67136pt.
-<figures/eth_eigenstates.pdf, id=381, 621.52202pt x 234.8775pt>
+<figures/eth_eigenstates.pdf, id=379, 621.52202pt x 234.8775pt>
 File: figures/eth_eigenstates.pdf Graphic file (type pdf)
 <use figures/eth_eigenstates.pdf>
-Package pdftex.def Info: figures/eth_eigenstates.pdf  used on input line 377.
+Package pdftex.def Info: figures/eth_eigenstates.pdf  used on input line 378.
 (pdftex.def)             Requested size: 390.0pt x 147.38583pt.
  [10 <./figures/chaos_comparison.pdf>] [11 <./figures/eth_deviation_map.pdf> <./figures/eth_eigenstates.pdf>]
-<figures/occupation_time_trace.pdf, id=484, 621.52202pt x 234.8775pt>
+<figures/occupation_time_trace.pdf, id=482, 621.52202pt x 234.8775pt>
 File: figures/occupation_time_trace.pdf Graphic file (type pdf)
 <use figures/occupation_time_trace.pdf>
-Package pdftex.def Info: figures/occupation_time_trace.pdf  used on input line 400.
+Package pdftex.def Info: figures/occupation_time_trace.pdf  used on input line 401.
 (pdftex.def)             Requested size: 390.0pt x 147.38583pt.
-<figures/agp_rms_maps.pdf, id=487, 224.25381pt x 166.22101pt>
+<figures/agp_rms_maps.pdf, id=485, 224.25381pt x 166.22101pt>
 File: figures/agp_rms_maps.pdf Graphic file (type pdf)
 <use figures/agp_rms_maps.pdf>
-Package pdftex.def Info: figures/agp_rms_maps.pdf  used on input line 425.
+Package pdftex.def Info: figures/agp_rms_maps.pdf  used on input line 426.
 (pdftex.def)             Requested size: 226.20071pt x 167.66628pt.
  [12 <./figures/occupation_time_trace.pdf>]
-<figures/agp_lyapunov_cut.pdf, id=523, 621.52202pt x 209.58301pt>
+<figures/agp_lyapunov_cut.pdf, id=521, 621.52202pt x 209.58301pt>
 File: figures/agp_lyapunov_cut.pdf Graphic file (type pdf)
 <use figures/agp_lyapunov_cut.pdf>
-Package pdftex.def Info: figures/agp_lyapunov_cut.pdf  used on input line 444.
+Package pdftex.def Info: figures/agp_lyapunov_cut.pdf  used on input line 445.
 (pdftex.def)             Requested size: 390.0pt x 131.51352pt.
- [13 <./figures/agp_rms_maps.pdf>] [14 <./figures/agp_lyapunov_cut.pdf>] [15] [16] [17] [18] [19] [20] [21] [22] [23] [24] [25] [26] [27] [28] [29] [30] [31] [32] (main.bbl
+ [13 <./figures/agp_rms_maps.pdf>] [14 <./figures/agp_lyapunov_cut.pdf>] [15] [16] [17] [18] [19]
+Overfull \hbox (7.75146pt too wide) in paragraph at lines 658--661
+\OT1/cmr/m/n/12 quan-tized Hamil-to-nian should fol-low the statis-tics sug-gested by the GOE/GUE
+ []
+
+[20] [21] [22] [23] [24] [25] [26] [27] [28] [29] [30] [31] [32] [33] (main.bbl
 Underfull \hbox (badness 2951) in paragraph at lines 57--62
 []\OT1/cmr/m/n/12 Mohit Pandey, Pieter W Claeys, David K Camp-bell, Ana-toli
  []
 
-[33]) [34] (main.aux)
+[34]) [35] (main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
@@ -387,17 +392,17 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 312927B436CE1195E5E15BA8DFB97582;7369.
  ) 
 Here is how much of TeX's memory you used:
- 10177 strings out of 474480
- 159310 string characters out of 5743605
+ 10182 strings out of 474480
+ 159385 string characters out of 5743605
  1944542 words of memory out of 5000000
- 32227 multiletter control sequences out of 15000+600000
+ 32229 multiletter control sequences out of 15000+600000
  569993 words of font info for 81 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,15n,79p,719b,558s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\keoha\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk><C:/Users/keoha/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb><C:/Users/keoha/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/keoha/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/keoha/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/keoha/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/keoha/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/keoha/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/keoha/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/keoha/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/keoha/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr17.pfb><C:/Users/keoha/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/keoha/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/keoha/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/keoha/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/keoha/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/keoha/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti12.pfb><C:/Users/keoha/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (34 pages, 586902 bytes).
+Output written on main.pdf (35 pages, 591386 bytes).
 PDF statistics:
- 807 PDF objects out of 1000 (max. 8388607)
- 102 named destinations out of 1000 (max. 500000)
+ 815 PDF objects out of 1000 (max. 8388607)
+ 105 named destinations out of 1000 (max. 500000)
  339 words of extra memory for PDF output out of 10000 (max. 10000000)
 
