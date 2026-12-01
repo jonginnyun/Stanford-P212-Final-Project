@@ -1196,9 +1196,10 @@ where $\Delta_{an}^{(r)}=E_a^{(r)}-E_n^{(r)}$.
 \subsection{Human-Written AI Statement}
  
 Every sentence, except those in the following subsection summarizing how we used AI for this
-paper, is written by a human. AI's feedback is sometimes applied after human revision.
+paper, is first written by a human and then corrected with AI in terms of grammar and style.
+AI's feedback is sometimes applied after human revision.
 For the detailed contribution of AI, refer to the following subsection and the GitHub page:
-[GITHUB LINK] that contains the full commit history for this paper.
+\href{https://github.com/jonginnyun/Stanford-P212-Final-Project}{Stanford P212 Final Project} that contains the full commit history for this paper.
 
 Also, in the course of coding up the base files, the auto-completion of VS Code was frequently 
 used to assist with writing repetitive code patterns, boilerplate sections, and docstrings for
@@ -1210,6 +1211,50 @@ functions and modules.
 % DO NOT EVER MODITY/DELETE ANY SINGLE CHARACTER EXCEPT THIS COMMENT 
 % DEMARCATED BY ^*&~~~AI SUMMARY~~~&*^
 %--------------------------^*&~~~AI SUMMARY~~~&*^ STARTS
+
+Jonginn Yun formulated the physics question, derived the classical equations of
+motion, and chose the observables and parameter scans used to compare classical
+and quantum chaos in the bosonic single-impurity Anderson model. He wrote the
+original numerical backend, including the Hamiltonian, the Lyapunov integrator,
+and the routines for level statistics, eigenstate thermalization, and the
+adiabatic gauge potential. He also wrote the first version of the analysis
+notebook and the manuscript.
+
+While developing the classical calculation, Yun asked Codex to check his
+derivation and his choice of fixed total action as the classical counterpart
+of fixed photon number. When he asked how to measure the growth of a
+perturbation at fixed action, Codex pointed him to the one-vector method of
+Benettin et al.\ and explained how to initialize the tangent vector and
+renormalize it along a trajectory.
+
+After Yun had implemented the backend, Codex helped repair the classical
+Hamiltonian builder and the fixed-action energy-shell sampler, and corrected
+the timing of tangent-vector renormalization in the Lyapunov calculation.
+Codex wrote and ran tests, including a comparison of the classical integrator
+with an independent Runge--Kutta solution, checks of the microcanonical
+averages against hand calculations, and a comparison of the adiabatic gauge
+potential with an analytic two-level result. Codex also fixed the handling of
+exactly degenerate levels in the regularized gauge-potential code. To speed up
+the parameter scans, Codex compiled the inner loop of Yun's existing
+trajectory and tangent-vector calculation with Numba and benchmarked it
+against his original NumPy implementation.
+
+For the figures, Codex debugged Yun's notebook, corrected the initialization
+of the tangent vector to match the Methods, and adjusted the figure sizes and
+labels for legibility in the paper before exporting the plots. In reviewing
+the manuscript, Codex compared statements with the saved numerical results.
+For example, it compared adjacent-gap ratios for the same disorder realizations
+to assess how precisely the data located a peak. It also flagged discrepancies
+between the printed equations and the code, including the power of the
+classical Kerr term, and discussed the assumptions needed to infer ergodicity
+from chaotic dynamics. Yun decided how to address these points and revised the
+scientific text. At his request, Codex corrected grammar and awkward phrasing,
+moved selected Methods passages into the appendices, and edited the transitions
+and cross-references for those passages. Codex wrote this summary.
+
+The full AI chat history, source code, tests, and analysis notebook
+are available in the
+\href{https://github.com/jonginnyun/Stanford-P212-Final-Project}{project's GitHub repository}.
 
 %--------------------------^*&~~~AI SUMMARY~~~&*^ ENDS
 
