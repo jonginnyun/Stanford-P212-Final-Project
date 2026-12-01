@@ -105,9 +105,45 @@ def test_paper_notebook_runs_all_analyses_and_exports_figures(tmp_path, monkeypa
         np.testing.assert_allclose(trace[0], namespace["initial_fock_state"][0])
         assert np.all(np.isfinite(trace))
 
+    figures = namespace["figures_for_paper"]
+    comparison = figures["eth_gap_agp_comparison"]
+    assert len(comparison.axes) == 3
+    assert all(
+        axis.get_subplotspec().get_gridspec().get_geometry() == (1, 3)
+        for axis in comparison.axes
+    )
+    disorder_values = namespace["line_cut_disorder_values_khz"]
+    line_cut_points = [(namespace["line_cut_kerr_khz"], disorder) for disorder in disorder_values]
+    primary_regularizer_index = list(namespace["regularizers_khz"]).index(5.915)
+    expected_eth_agreement = 1.0 - np.array([
+        namespace["eth_mean_by_point"][point] for point in line_cut_points
+    ])
+    expected_gap_ratios = [namespace["mean_gap_ratio_matched"][point] for point in line_cut_points]
+    expected_agp = [
+        namespace["agp_rms_by_point"][point][primary_regularizer_index]
+        for point in line_cut_points
+    ]
+    expected_curves = (expected_eth_agreement, expected_gap_ratios, expected_agp)
+    for axis, expected in zip(comparison.axes, expected_curves):
+        np.testing.assert_allclose(axis.lines[0].get_xdata(orig=False), disorder_values)
+        np.testing.assert_allclose(axis.lines[0].get_ydata(orig=False), expected)
+
+    eth_error_bars = comparison.axes[0].containers[0].lines[2][0]
+    eth_error_segments = np.asarray(eth_error_bars.get_segments())
+    expected_eth_sem = np.array([namespace["eth_sem_by_point"][point] for point in line_cut_points])
+    np.testing.assert_allclose(eth_error_segments[:, 0, 1], expected_eth_agreement - expected_eth_sem)
+    np.testing.assert_allclose(eth_error_segments[:, 1, 1], expected_eth_agreement + expected_eth_sem)
+    assert len(figures["agp_rms_maps"].axes) == 2
+    assert len(figures["agp_rms_maps_NOT_VALID"].axes) == 4
+    primary_agp_axis = figures["agp_lyapunov_cut"].axes[0]
+    assert len(primary_agp_axis.lines) == 1
+    np.testing.assert_allclose(primary_agp_axis.lines[0].get_ydata(), expected_agp)
+    assert len(figures["agp_lyapunov_cut_NOT_VALID"].axes[0].lines) == 2
+
     expected_figures = {
-        "agp_lyapunov_cut", "agp_rms_maps", "chaos_comparison", "classical_convergence",
-        "classical_map", "eth_deviation_map", "eth_eigenstates", "gap_ratio_map",
+        "agp_lyapunov_cut", "agp_lyapunov_cut_NOT_VALID", "agp_rms_maps", "agp_rms_maps_NOT_VALID",
+        "chaos_comparison", "classical_convergence", "classical_map", "eth_deviation_map",
+        "eth_eigenstates", "eth_gap_agp_comparison", "gap_ratio_map",
         "level_statistics", "occupation_time_trace", "representative_kerr_scan",
     }
     assert {pdf.stem for pdf in pdf_directory.glob("*.pdf")} == expected_figures
