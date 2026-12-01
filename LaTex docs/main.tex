@@ -46,15 +46,15 @@ follow the statistics of Gaussian orthogonal/unitary ensemble (GOE/GUE). In addi
 Berry--Tabor conjecture claims that classically integrable, the energy level statistics 
 should follow Poissonian statistics \cite{dalessio2016, bohigas1984}. 
 
-In this paper, motivated by the BGS and Berry--Tabor conjecture, we study the classical and 
-quantum chaos of a bosonic single-impurity Anderson model\cite{lee2007}, which 
-comprises a single bosonic impurity mode coupled to a multiple leaf bosonic modes. 
-To investigate the classical chaos, the maximal Lyapunov exponent of the classical 
-counterpart of the Hamiltonian is calculated. Then the level statistics of the corresponding
-quantized Hamiltonian is calculated to investigate the quantum chaos. To compare the 
-classical and quantum chaos, the mean gap ratio is compared with the Lyapunov 
-exponent. Furthermore, we also plot the difference between the diagonal element and the 
-microcanonical value to measure how the eigenstates deviate from the ETH ansats for a 
+In this paper, motivated by the BGS and Berry--Tabor conjecture, and the experimental availity
+of the device in Ref.\cite{li2026cascaded}, we study the classical and quantum chaos of a 
+bosonic single-impurity Anderson model\cite{lee2007}, which comprises a single bosonic impurity 
+mode coupled to a multiple leaf bosonic modes. To investigate the classical chaos, the maximal 
+Lyapunov exponent of the classical counterpart of the Hamiltonian is calculated. Then the 
+level statistics of the corresponding quantized Hamiltonian is calculated to investigate the 
+quantum chaos. To compare the classical and quantum chaos, the mean gap ratio is compared with 
+the Lyapunov exponent. Furthermore, we also plot the difference between the diagonal element 
+and the microcanonical value to measure how the eigenstates deviate from the ETH ansats for a 
 photon number operator, and comapre the tendency of deviation with the mean gap ratio
 distribution. 
 
@@ -134,7 +134,7 @@ to the first order of $\epsilon$. This is because we are interested in the follo
 \begin{align*}
     \lambda &= \lim_{T\rightarrow\infty}\log\left(\frac{1}{T}\lim_{\epsilon\rightarrow 0}
     \frac{|\vec{z_\epsilon}(T) - \vec z(T)|}{\epsilon}\right)\\
-    &\lim_{T\rightarrow\infty}\log\left(\frac{1}{T}\lim_{\epsilon\rightarrow 0}
+    &=\lim_{T\rightarrow\infty}\log\left(\frac{1}{T}\lim_{\epsilon\rightarrow 0}
     |\vec v(T)|\right)
 \end{align*}
 . In this regard, when choosing a normal vector such that $\vec{z_\epsilon}$ is still within 
@@ -461,9 +461,9 @@ Te actual statement of BGS conjecture is as follows.
     semiclassical limit.
 \end{mybox}
 
- The appropriate ensemble is determined by symmetries of the system. Specifically
+ The appropriate ensemble is determined by symmetries of the system. Specifically,
  \begin{itemize}
-    \item if the system has time reversal symmetry, the appropriate ensemble is GOE/GSE;
+    \item if the system has time reversal symmetry, the appropriate ensemble is GOE/GSE
     \item if the system has no time reversal symmetry, the appropriate ensemble is GUE.
  \end{itemize} 
  When there is a intenal symmtery such as spin, the GSE could be the appropriate ensemble.
@@ -489,7 +489,7 @@ Third, define the unfolding map as
 \begin{align*}
 \tilde{E}_n = \bar{N}(E_n)
 \end{align*}
-Althogh this procedure looks handwavy and ad hoc, it is motivated by the
+Althogh this procedure looks handwavy and ad hoc, it is (qualitatively) justified by the
 semiclassical ($\hbar\rightarrow 0$) Gutzwiller trace formula 
 \cite{gutzwiller1971} as
 \begin{align*}
@@ -576,8 +576,7 @@ For a perturbation $H+gV$, if $[Q_a,V]=0$, then
 \begin{align*}
 (q_a(m)-q_a(n))V_{mn}=0,
 \end{align*}
-
-where $V_{mn}=\langle m|V|n\rangle$. So states with different values of any conserved 
+, where $V_{mn}=\langle m|V|n\rangle$. So states with different values of any conserved 
 quantity cannot mix through this perturbation. However, this does not prohibit mixing 
 between states that have the same values of all thesequantities.
 
@@ -588,7 +587,6 @@ of fixed width $W$. The mean level spacing in the window is
 \begin{align*}
 \delta E_\mathrm{level}\sim \frac{W}{D_E}=W e^{-S(E)}
 \end{align*}
-
 . By completeness, for a Hermitian perturbation,
 \begin{align*}
 \sum_{m\neq n}|V_{mn}|^2 = \langle n|V^2|n\rangle-|V_{nn}|^2
@@ -837,6 +835,10 @@ Every sentence, except for the subsection following that summarizes how we use A
 paper is written by human. AI's feedback is sometimes applied after human revision.
 For the detailed contribution of AI, refer to the following subsection and the github page:
 [GITHUB LINK] that contains all the commit history for this paper.
+
+Also, in the course of coding up the base files, the auto-completion of VS Code was frequently 
+used to assist with writing repetitive code patterns, boilerplate sections, and docstrings for
+functtions and modules.
 
 \subsection{AI's Summary of AI Usage}
 

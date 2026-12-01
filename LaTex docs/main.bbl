@@ -12,17 +12,17 @@ Oriol Bohigas, Marie-Joya Giannoni, and Charles Schmit.
   fluctuation laws.
 \newblock {\em Physical review letters}, 52(1):1, 1984.
 
-\bibitem{lee2007}
-H-J Lee and Ralf Bulla.
-\newblock Quantum phase transitions in the bosonic single-impurity anderson
-  model.
-\newblock {\em The European Physical Journal B}, 56(3):199--203, 2007.
-
 \bibitem{li2026cascaded}
 Ziqian Li, Eesh Gupta, Fang Zhao, Riju Banerjee, Yao Lu, Tanay Roy, Andrew
   Oriani, Andrei Vrajitoarea, Srivatsan Chakram, and David~I Schuster.
 \newblock A cascaded random access quantum memory.
 \newblock {\em Nature Physics}, pages 1--7, 2026.
+
+\bibitem{lee2007}
+H-J Lee and Ralf Bulla.
+\newblock Quantum phase transitions in the bosonic single-impurity anderson
+  model.
+\newblock {\em The European Physical Journal B}, 56(3):199--203, 2007.
 
 \bibitem{benettin1980lyapunov}
 Giancarlo Benettin, Luigi Galgani, Antonio Giorgilli, and Jean-Marie Strelcyn.
