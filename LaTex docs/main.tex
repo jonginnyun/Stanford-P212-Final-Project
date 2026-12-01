@@ -67,7 +67,7 @@ exponent.
 
 
 \section{Methods}
-\subsection{Bosonic Single-impurity Anderson Model}
+\subsection{Bosonic Single-impurity Anderson Model}\label{subsec:quantum-hamiltonian}
 
 The bosonic single-impurity Anderson model is a bosonic version of the single-impurity 
 Anderson model, which is a model for a single bosonic impurity embedded in a bosonic bath
@@ -121,16 +121,112 @@ varying the disorder lifts this ``more than integrablity," whereas varying the K
 the standard integrability. Thus, in this paper, the response under Kerr $K$ and disorder 
 $\delta_i$ is invesitaged.
 
-In addition, the number of energy levels are not enough as the system size is limited, 
-we investigated statistics of the levels of disorder ensemble. For each disorder realization,
-we draw four independent standard Gaussian numbers $\xi$, subtract their mean, and divide by their 
-root-mean-square fluctuation. This ensures that $\sum_i\xi_i=0$ and $\sum_i\xi_i^2/4=1$. 
-We set $\delta_i=W\xi_i$, so the disorder strength $W$ is the root-mean-square detuning of 
-the four leaves. At fixed $\xi$ the same four frequencies move apart as $W$ increases. 
+\subsection{Calculation of Lyapunov Exponent}
+For lyapunov calculation, we follow the procedure of 
+Refs\cite{benettin1980lyapunov,yoshida1990,skokos2009lyapunov} by choosing
+a nomralized random complex vector $|\vec v(0)| = 1$ with $\epsilon$ to produce a perburtation 
+to the initial condition as $\vec z_\epsilon(t)\equiv\vec z(0)+\epsilon\vec v(0)$. Then the 
+time evolution of the $\vec{z_\epsilon}(t)\approx \vec z(t)+\epsilon\vec v(t)$ is calculated up 
+to the first order of $\epsilon$. This is because we are interested in the following relation.
+\begin{align*}
+    \lambda &= \lim_{T\rightarrow\infty}\log\left(\frac{1}{T}\lim_{\epsilon\rightarrow 0}
+    \frac{|\vec{z_\epsilon}(T) - \vec z(T)|}{\epsilon}\right)\\
+    &\lim_{T\rightarrow\infty}\log\left(\frac{1}{T}\lim_{\epsilon\rightarrow 0}
+    |\vec v(T)|\right)
+\end{align*}
+. In this regard, when choosing a normal vector such that $\vec{z_\epsilon}$ is still within 
+a fixed action sector, the following relation is used.
+\begin{equation*}
+\vec v^\dagger \cdot \vec z = 0
+\end{equation*}
+This is becuase as 
+$I(\vec z+\epsilon \vec v) \approx |\vec{z}|^2 + 2|\vec v^\dagger \cdot \vec z| = I_{init}$,
+the above relation guarantees the perturbe initial condition is also within the specified 
+action sector up to the first order of $\epsilon$.
+
+The calculation is conducted in two steps, as discussed in 
+Appendix~\ref{app:classical_hamiltonian}. Specifically, 
+
+\begin{align*}
+    \mathbf z_\epsilon(t) = \mathbf z(t)+\epsilon\mathbf v(t)+O(\epsilon^2).
+\end{align*}
+
+We calculate $\mathbf v(t)$ by differentiating the same steps used for $\mathbf z(t)$. However,
+instead of directly applying the Euler method, the numerical integration is done by 
+exponentiating finite difference to preserve the action. To be specific, from 
+Equation~\eqref{eq:numerical-euler-eom}, 
+\begin{align*}
+\begin{pmatrix}
+    z_m(t+\Delta t)\\
+    \vec{z_i}(t+\Delta t)
+\end{pmatrix}
+\approx& 
+\left(\mathbb{I}-i\Delta t H_\mathrm{kerr}-i\Delta t H_\mathrm{free}\right)\begin{pmatrix}
+    z_m\\
+    \vec{z_i}
+\end{pmatrix}\\
+\approx& \exp\left(-i(H_\mathrm{free}+H_\mathrm{kerr})\Delta t\right)\begin{pmatrix}
+    z_m\\
+    \vec{z_i}
+\end{pmatrix}
+\end{align*}
+. And as the $H_{kerr}$ is the function of $z_m$, we separate the evoluition following 
+Ref~\cite{yoshida1990} by applying $H_{kerr}$ for $dt/2$, $H_{free}$ for $dt$, and Kerr again 
+for $dt/2$. 
+Specifically, the above sequence is applied times with durations
+\begin{align*}
+    dt=a\Delta t,\qquad b\Delta t,\qquad a\Delta t,
+\end{align*}
+where the values are from Ref ~\cite{yoshida1990} as follows.
+\begin{align*}
+    a=\frac{1}{2-2^{1/3}},
+    \qquad
+    b=1-2a.
+\end{align*}
+
+In addition, to prevent the normalization of the perturbation length growth, the length of 
+$\vec{v}$ is periodically noramzlied by $\Delta t_R$ following Ref.~\cite{benettin1980lyapunov}.
+The calculation of Lyapunov exponent is done following Ref.~\cite{skokos2009lyapunov}, 
+by dividing total time $T$ into $M\Delta t_R$, calcualte the 
+$\alpha_k = |\vec v(k\Delta t_R)|$, then estimate the final finite-time estimate of the maximal 
+Lyapunov exponent as 
+\begin{align*}
+    \lambda(T)
+    =
+    \frac{1}{T}\sum_{k=1}^{M}\log\alpha_k
+\end{align*}.
+At each $(K,W)$, we average these estimates over the initial states and disorder realizations 
+to estimate $\lambda_{max} (T)$ Ref.~\cite{skokos2009lyapunov}, and report the result in 
+$\mathrm{ms}^{-1}$.
 
 
+\subsection{Level spacing distribution and adjacent-gap ratio}
+\label{sec:gap-ratio-method}
+
+We diagonalize Eq.~\eqref{eq:quantum-hamiltonian} in the fixed-$N = 3$ Fock basis. As discussed
+in Section~\ref{subsec:quantum-hamiltonian}, the statistics of energy level under different $K$
+and disroder stregnth $\delta_i$. In addition, owing to the scarcity of the number of energy
+levels due to the system size limitation, the level statistics of the matrix ensemble with 
+these two fixed parameters is investigated. 
+
+The detailed procedure of the ensemble construction is as follows. First, four independent 
+numbers $\xi$ are randomly picked with the Gaussian probability weight. Next, the mean of 
+those numbers are subtraced to ensure $\sum_i \xi_i = 0$. Finally, the vector $\vec{\xi}$ is 
+(RMS) normalized such that $\sum_i\xi_i^2/n_s=1$ and then multiplied by disorder strenght $W$ as
+$\delta_i=W\xi_i$, so the disorder strength is the root-mean-square detuning of the four leaves.
+
+At fixed $\xi$, $K$, and $W$, we order all 35 energies and discard the seven levels at each 
+edge, leaving 21 bulk levels. The ramining consecutive energies give 20 spacings and 19 
+adjacent-gap ratios as follows.
+\begin{equation}
+ d_n=\varepsilon_{n+1}-\varepsilon_n,\qquad
+ r_n=\frac{\min(d_n,d_{n+1})}{\max(d_n,d_{n+1})}.
+ \label{eq:gap-ratio}
+\end{equation}
 
 
+\newpage
+\section{Results and Discussion}
 
 
 
@@ -275,7 +371,7 @@ But as shown above, the converse is not true.
 Actually, and surprisingly, there is no single, universally agreed-upon definition of 
 `classical chaos' across mathematics and physics. Here, I only introduce 
 measure-theoretic definition of classical chaos, but there are other definitions such as 
-Devaney Chaos. 
+Devaney Chaos\cite{banks1992devaney}. 
 
 In physics, the chaos is usually defined with microcanonical shell $\Gamma_E$ with 
 the invariant measure $\mu_E$, as an exponential instability represented by Lyapunov exponent. 
@@ -284,7 +380,7 @@ $U \subset \Gamma_E$ with $\mu_E(U) > 0$ such that the maximal Lyapunov exponent
 $\lambda_{\mathrm{max}}(x) > 0$ for all $x \in U$.
 \subsection{Global Chaos and Ergodicity}
 The system is ``globally chaotic" if 
-$\lambda_\mathrm{max}(x)>0 \forall x\in \Gamma_E$. 
+$\lambda_\mathrm{max}(x)>0 \quad\forall x\in \Gamma_E$. 
 The claim is that if the system is ``globally chaotic", 
 the system is ergodic. This is proven by Hopf argument, which is out of scope.
 % Review note: A positive maximal Lyapunov exponent at every point does
@@ -320,7 +416,7 @@ Te actual statement of BGS conjecture is as follows.
 
 \begin{mybox}[BGS Conjecture.]
     For a quantum system whose classical counterpart is chaotic, the unfolded energy spectrum
-    for a irreducible symmetry sectorhas the same local spectral fluctuation statistics 
+    for a irreducible symmetry sector has the same local spectral fluctuation statistics 
     as a random matrix from the appropriate Gaussian random matrix emsemble in the 
     semiclassical limit.
 \end{mybox}
@@ -654,8 +750,8 @@ K|z_m|^2 & 0\\
 
 
 The dynamical process during $dt$ is therefore separated into the linear part evolved by 
-$H_\mathrm{free}$ and the nonlinear `kick back' due to Kerr. Thus, in the numerics, we approximate
-\begin{align*}
+$H_\mathrm{free}$ and the nonlinear `kick back' due to Kerr. Thus, in numerics, we approximate
+\begin{align}
 \begin{pmatrix}
     z_m(t+\Delta t)\\
     \vec{z_i}(t+\Delta t)
@@ -664,21 +760,52 @@ $H_\mathrm{free}$ and the nonlinear `kick back' due to Kerr. Thus, in the numeri
 \begin{pmatrix}
     z_m(t)\\
     \vec{z_i}(t)
-\end{pmatrix}-i\Delta t\begin{pmatrix}
-K|z_m|^2 & 0\\
-0 & 0
-\end{pmatrix}\begin{pmatrix}
+\end{pmatrix}-i\Delta t H_\mathrm{kerr}\begin{pmatrix}
     z_m\\
     \vec{z_i}
 \end{pmatrix}
 -i\Delta t H_\mathrm{free}\begin{pmatrix}
     z_m\\
     \vec{z_i}
+\end{pmatrix}\label{eq:numerical-euler-eom}
+\end{align}
+to calculate the classical trajectory of the state in $z$ coordinate, where 
+\begin{equation*}
+H_\mathrm{Kerr} = \begin{pmatrix}
+K|z_m|^2 & 0\\
+0 & 0
+\end{pmatrix} \quad H_\mathrm{free} = \begin{pmatrix}
+0 & \vec{g_i} \\
+\vec{g_i}^\dagger & \delta_i
 \end{pmatrix}
-\end{align*}
+\end{equation*}
 
 
+%---------------------------------------------------------------------------------------
+%---------------------------------------------------------------------------------------
+%---------                                                                 -------------
+%---------                A  I     S  T  A  T  E  M  E  N  T               -------------
+%---------                                                                 -------------
+%---------------------------------------------------------------------------------------
+%---------------------------------------------------------------------------------------
+\newpage
+\section{AI Statement}
 
+\subsection{Human Written AI Statemen}
+ 
+Every sentence, except for the subsection following that summarizes how we use AI for this 
+paper is written by human. AI's feedback is sometimes applied after human revision.
+For the detailed contribution of AI, refer to the following subsection and the github page:
+[GITHUB LINK] that contains all the commit history for this paper.
+
+\subsection{AI's Summary of AI Usage}
+
+% PROMPT FOR AI
+% DO NOT EVER MODITY/DELETE ANY SINGLE CHARACTER EXCEPT THIS COMMENT 
+% DEMARCATED BY ^*&~~~AI SUMMARY~~~&*^
+%--------------------------^*&~~~AI SUMMARY~~~&*^ STARTS
+
+%--------------------------^*&~~~AI SUMMARY~~~&*^ ENDS
 
 %---------------------------------------------------------------------------------------
 %---------------------------------------------------------------------------------------
@@ -687,8 +814,6 @@ K|z_m|^2 & 0\\
 %---------                                                                 -------------
 %---------------------------------------------------------------------------------------
 %---------------------------------------------------------------------------------------
-
-
 \newpage
 \bibliographystyle{unsrt}
 \bibliography{refs}

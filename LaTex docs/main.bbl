@@ -1,4 +1,4 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
 
 \bibitem{dalessio2016}
 Luca D'Alessio, Yariv Kafri, Anatoli Polkovnikov, and Marcos Rigol.
@@ -23,6 +23,29 @@ Ziqian Li, Eesh Gupta, Fang Zhao, Riju Banerjee, Yao Lu, Tanay Roy, Andrew
   Oriani, Andrei Vrajitoarea, Srivatsan Chakram, and David~I Schuster.
 \newblock A cascaded random access quantum memory.
 \newblock {\em Nature Physics}, pages 1--7, 2026.
+
+\bibitem{benettin1980lyapunov}
+Giancarlo Benettin, Luigi Galgani, Antonio Giorgilli, and Jean-Marie Strelcyn.
+\newblock Lyapunov characteristic exponents for smooth dynamical systems and
+  for {H}amiltonian systems; a method for computing all of them. {P}art 2:
+  {N}umerical application.
+\newblock {\em Meccanica}, 15(1):21--30, 1980.
+
+\bibitem{yoshida1990}
+Haruo Yoshida.
+\newblock Construction of higher order symplectic integrators.
+\newblock {\em Physics letters A}, 150(5-7):262--268, 1990.
+
+\bibitem{skokos2009lyapunov}
+Ch~Skokos.
+\newblock The lyapunov characteristic exponents and their computation.
+\newblock In {\em Dynamics of small solar system bodies and exoplanets}, pages
+  63--135. Springer, 2009.
+
+\bibitem{banks1992devaney}
+John Banks, Jeffrey Brooks, Grant Cairns, Gary Davis, and Peter Stacey.
+\newblock On devaney's definition of chaos.
+\newblock {\em The American mathematical monthly}, 99(4):332--334, 1992.
 
 \bibitem{gutzwiller1971}
 Martin~C Gutzwiller.
