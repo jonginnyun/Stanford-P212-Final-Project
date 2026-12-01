@@ -6,19 +6,14 @@ DEFAULT_RNG = np.random.default_rng(seed = SEED)
 def individual_quadratic_matrix(pattern, 
                                 disorder_strength,
                                 g = 1.0):
-    """For a given input, generates the classical Hamiltonian without Kerr.
-    The dimension is 
-    [number_of_modes, number_of_modes]
-    """
-    number_of_leaves = len(pattern)
-    number_of_modes = 1 + number_of_leaves
-    matrices = np.zeros(number_of_modes, number_of_modes)
-    for leaf in range(1, number_of_modes):
-        matrices[0, leaf] = g
-        matrices[leaf, 0] = g
-        for index, disorder_strength in enumerate(disorder_strength):
-            matrices[leaf, leaf] = disorder_strength * pattern[leaf - 1]
-    return matrices
+    """Return the quadratic matrix for a scalar disorder strength and shared coupling."""
+    number_of_modes = 1 + len(pattern)
+    matrix = np.zeros((number_of_modes, number_of_modes))
+    matrix[0, 1:] = g
+    matrix[1:, 0] = g
+    for leaf_index, relative_detuning in enumerate(pattern, start=1):
+        matrix[leaf_index, leaf_index] = disorder_strength * relative_detuning
+    return matrix
 
 def classical_energy(state,
            matrix,
@@ -33,11 +28,9 @@ def classical_energy(state,
     Return:
         - energy: float
     """
-    _linear_energy = np.sum(state.conj() * (state @ matrix), axis=-1).real
-    _kerr_energy = 0.5 * kerr * np.abs(state[0]) ** 4
-    energy_to_return = _linear_energy + _kerr_energy
-    
-    return energy_to_return
+    linear_energy = np.vdot(state, matrix @ state).real
+    kerr_energy = 0.5 * kerr * np.abs(state[0]) ** 4
+    return linear_energy + kerr_energy
 
 
 def sample_random_state_in_microcanonical_shell(matrix,
@@ -46,20 +39,22 @@ def sample_random_state_in_microcanonical_shell(matrix,
                                                 energy,
                                                 energy_error,
                                                 maximal_attempt = 100000):
+    """Draw on the fixed-action sphere until the energy is within the shell."""
+    if action < 0 or energy_error < 0:
+        raise ValueError("Action and energy half-width must be nonnegative.")
+
     number_of_modes = np.shape(matrix)[0]
-    for i in range(maximal_attempt = 100000):
+    lower_energy = energy - energy_error
+    upper_energy = energy + energy_error
+    radius = np.sqrt(action)
+    for _ in range(maximal_attempt):
         components = DEFAULT_RNG.standard_normal((number_of_modes, 2))
         state = components[:, 0] + 1j * components[:, 1]
-        state = state / np.linalg.norm(state)
-        state = np.sqrt(action) * state
-        state_energy = classical_energy(state,
-                                        matrix,
-                                        kerr)
-        if (energy - energy_error) <= state_energy:
-            if state_energy <= (energy + energy_error):
-                return state
-        else:
-            raise ValueError(f"could not sample a classical state in energy window"
-                             f"[{(energy - energy_error)},{(energy + energy_error)}"
-                             "\n"
-                             f"Increase maximal_attempt: curren value: {maximal_attempt}")
+        state *= radius / np.linalg.norm(state)
+        if lower_energy <= classical_energy(state, matrix, kerr) <= upper_energy:
+            return state
+
+    raise ValueError(
+        f"Could not sample a classical state in [{lower_energy}, {upper_energy}] "
+        f"after {maximal_attempt} attempts."
+    )

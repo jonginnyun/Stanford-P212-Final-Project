@@ -2,8 +2,12 @@
 
 import numpy as np
 
-from energy_basis import operator_in_energy_basis
-from level_statistics import bulk_slice
+if __package__:
+    from .energy_basis import operator_in_energy_basis
+    from .level_statistics import bulk_slice
+else:
+    from energy_basis import operator_in_energy_basis
+    from level_statistics import bulk_slice
 
 
 def group_degenerate_energy_levels(energies,
@@ -39,7 +43,8 @@ def eigenstate_occupations(eigenvectors,
         - energy_groups: list of lists of indices corresponding to degenerate energy levels.
 
     Returns:
-        - Array of occupations for each eigenstate, with degenerate groups averaged.
+        - Array of occupations for each eigenstate. Within a degenerate group,
+          the occupations are the eigenvalues of the projected number operator.
     """
     occupation_matrix = operator_in_energy_basis(eigenvectors, number_operator)
     occupations = occupation_matrix.diagonal().real.copy()

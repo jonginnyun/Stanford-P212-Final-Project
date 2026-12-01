@@ -2,7 +2,10 @@
 
 import numpy as np
 
-from hamiltonian import central_boson_hamiltonian, complete_fock_basis, n_i_k_pow
+if __package__:
+    from .hamiltonian import central_boson_hamiltonian, complete_fock_basis, n_i_k_pow
+else:
+    from hamiltonian import central_boson_hamiltonian, complete_fock_basis, n_i_k_pow
 
 
 def occupation_time_trace(energies_khz,
@@ -54,7 +57,7 @@ def occupation_traces_for_kerr_values(photon_number,
     initial_state = np.zeros(len(fock_basis), dtype=complex)
     initial_state[basis_index] = 1.0
     impurity_number_operator = n_i_k_pow(fock_basis, mode_index=0, k=1)
-    leaf_detunings_khz = disorder_strength_khz * disorder_pattern
+    leaf_detunings_khz = disorder_strength_khz * np.asarray(disorder_pattern)
     occupation_time_traces = []
 
     for kerr_khz in kerr_values_khz:

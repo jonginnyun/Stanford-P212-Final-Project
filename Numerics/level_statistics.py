@@ -1,6 +1,9 @@
 import numpy as np
 
-from hamiltonian import central_boson_hamiltonian
+if __package__:
+    from .hamiltonian import central_boson_hamiltonian
+else:
+    from hamiltonian import central_boson_hamiltonian
 
 def bulk_slice(dimension, edge_fraction):
     """Discard the supplied fraction of levels from each end of a spectrum."""
@@ -51,7 +54,7 @@ def gap_ratio_scan_at_fixed_disorder(photon_number,
 
     for kerr_index, kerr_khz in enumerate(kerr_values_khz):
         for pattern_index, pattern in enumerate(disorder_patterns):
-            leaf_detunings_khz = disorder_strength_khz * pattern
+            leaf_detunings_khz = disorder_strength_khz * np.asarray(pattern)
             hamiltonian_matrix = central_boson_hamiltonian(
                 N=photon_number,
                 number_of_leaves=number_of_leaves,
