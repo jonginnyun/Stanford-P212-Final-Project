@@ -26,39 +26,46 @@
 \begin{document}
 \maketitle
 
+\begin{abstract}
+% Write the abstract here.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
 \section{Introduction}
 Statistical mechanics, which is one of the cornerstones of modern physics, relies on the notion 
-of ensemble average that applies only to time--averaged quantities. This disparity between the 
-notion of ensemble average and time--average is classically filled in by the concept of 
-ergodicity. Ergodicity, in turn, motivates the study of chaos, in that strongly globaly chaotic 
+of an ensemble average that applies only to time-averaged quantities. This disparity between the
+notion of an ensemble average and a time average is classically bridged by the concept of
+ergodicity. Ergodicity, in turn, motivates the study of chaos, in that a strongly globally chaotic
 system is guaranteed to be ergodic and thermal (Appendix~\ref{app:classical_chaos}). 
 
-The same question arises in quantum mechanics, but the extension is not strightforward.
-This is because the quantization of canonical variables foils the 
+The same question arises in quantum mechanics, but the extension is not straightforward.
+This is because the quantization of canonical variables prevents the
 phase space from being well-defined \cite{dalessio2016}. Replacing the classical 
-phase space with Hilbert space is not viable as well, for the time evolution is 
+phase space with Hilbert space is not viable either, for the time evolution is
 norm preserving so there is no ``exponentially diverging" trajectory. 
 
-One of the most widely accepted definition of quantum chaos, therefore, 
-comes from the statistical property of energy levels. The handwavy intuition behind
-this statement is that when the system is chaotic, there should be interaction that mixes
+One of the most widely accepted definitions of quantum chaos, therefore,
+comes from the statistical properties of energy levels. The handwavy intuition behind
+this statement is that when the system is chaotic, there should be an interaction that mixes
 integrability-originating degenerate symmetry sectors (Appendix~\ref{app:quantum_chaos}). 
 Specifically, the Bohigas--Giannoni--Schmit (BGS) conjecture states that if the system
 is classically chaotic, the energy level statistics of the quantized Hamiltonian should
-follow the statistics of Gaussian orthogonal/unitary ensemble (GOE/GUE). In addition,
-Berry--Tabor conjecture claims that classically integrable, the energy level statistics 
+follow the statistics of the Gaussian orthogonal/unitary ensembles (GOE/GUE). In addition,
+the Berry--Tabor conjecture claims that for a classically integrable system, the energy level statistics
 should follow Poissonian statistics \cite{dalessio2016, bohigas1984}. 
 
-In this paper, motivated by the BGS and Berry--Tabor conjecture, and the experimental availity
-of the device in Ref.\cite{li2026cascaded}, we study the classical and quantum chaos of a 
-bosonic single-impurity Anderson model\cite{lee2007}, which comprises a single bosonic impurity 
-mode coupled to a multiple leaf bosonic modes. To investigate the classical chaos, the maximal 
+In this paper, motivated by the BGS and Berry--Tabor conjectures, and the experimental availability
+of the device in Ref.~\cite{li2026cascaded}, we study the classical and quantum chaos of a
+bosonic single-impurity Anderson model~\cite{lee2007}, which comprises a single bosonic impurity
+mode coupled to multiple bosonic leaf modes. To investigate the classical chaos, the maximal
 Lyapunov exponent of the classical counterpart of the Hamiltonian is calculated. Then the 
-level statistics of the corresponding quantized Hamiltonian is calculated to investigate the 
+level statistics of the corresponding quantized Hamiltonian are calculated to investigate the
 quantum chaos. To compare the classical and quantum chaos, the mean gap ratio is compared with 
 the Lyapunov exponent. Furthermore, we also plot the difference between the diagonal element 
-and the microcanonical value to measure how the eigenstates deviate from the ETH ansats for a 
-photon number operator, and comapre the tendency of deviation with the mean gap ratio
+and the microcanonical value to measure how the eigenstates deviate from the ETH ansatz for a
+photon number operator, and compare the trend in this deviation with the mean gap ratio
 distribution. 
 
 
@@ -81,20 +88,20 @@ Anderson model, which is a model for a single bosonic impurity embedded in a bos
 \begin{equation}
   H = \frac{K}{2}m^\dagger m^\dagger m m
     + \sum_{i=1}^{n_s}\delta_i s_i^\dagger s_i
-    + g\sum_{i=1}^{n_s}\left (ms_i^\dagger+s_i m^\dagger\right ),
+    + g\sum_{i=1}^{n_s}\left (ms_i^\dagger+s_i m^\dagger\right ).
   \label{eq:quantum-hamiltonian}
 \end{equation}
-. Here, $n_s$ denotes the number of bath (or leaf) modes, $K$ is the on-site interaction 
-strength (or Kerr strength), $\delta_i$ is the detuning $i$-th bath mode (or disorder strength),
+Here, $n_s$ denotes the number of bath (or leaf) modes, $K$ is the on-site interaction
+strength (or Kerr strength), $\delta_i$ is the detuning of the $i$-th bath mode (or disorder strength),
 and $g$ is the beam-splitter coupling strength between the impurity and each bath mode. 
 The operators $m^\dagger$ and $m$ are the creation and annihilation operators 
 for the impurity mode, while $s_i^\dagger$ and $s_i$ are the creation and 
-annihilation operators for the $i$-th bath mode. Meanwhile, the unit of energy scale 
+annihilation operators for the $i$-th bath mode. Meanwhile, the energy convention
 in this paper is $h = 1$ or $\hbar = 1$ depending on the context. 
-For the latter numerics, we use $n_s=4$ and fix each coupling at $g=20$ kHz to match with the
-pratical experimental availability\cite{li2026cascaded}. Note that when the disorder is random,
+For the numerical calculations below, we use $n_s=4$ and fix each coupling at $g=20$ kHz to match the
+experimental setting~\cite{li2026cascaded}. Note that when the disorder is random,
 the symmetry sector is determined by the total photon number, as it commutes with the 
-Hamiltonian regardless of the parameter. Thus, in this paper, we investiage a fixed photon
+Hamiltonian regardless of the parameter. Thus, in this paper, we investigate a fixed photon
 number sector for a gap ratio calculation as discussed in Appendix~\ref{app:quantum_chaos}. 
 
 The classical counterpart of the Hamiltonian in Eq.~\eqref{eq:quantum-hamiltonian} follows by
@@ -114,26 +121,26 @@ conservation of total photon number $\hat N=m^\dagger m+\sum_i s_i^\dagger s_i$ 
 Throughout the paper, we use $I_{\rm tot}=N=3$, which gives $\binom{7}{4}=35$ Fock states for
 a quantum Hamiltonian. See Appendix~\ref{app:classical_hamiltonian} for more detail.
 
-One of the interesting feature is that the integrability of the Hamiltonian can be tuned by
-Kerr $K$ of the cental mode. At $K=0$ and $\delta_i \neq 0$, the Hamiltonian is quadratic, 
-so with a proper basis transformation it can be described as a decoupled Harmonic oscillator. 
+One of the interesting features is that the integrability of the Hamiltonian can be tuned by
+the Kerr strength $K$ of the central mode. At $K=0$ and $\delta_i \neq 0$, the Hamiltonian is quadratic,
+so with a proper basis transformation it can be described as a set of decoupled harmonic oscillators.
 This indicates that the system is integrable when $K=0$. On the other hand, when $K\neq0$ and 
-$\delta_i = 0$, the system can be thought of as a interaction with one bright mode 
-$b=(s_1+s_2+s_3+s_4)/2$ and central mode. Thus every canonical operator for $n_s-1$ dark mode 
-does not appear in the Hamiltonian, which gives $2n_s - 2$ number of conserved quantities. 
-Along with the number of bright mode, this can be thought of as ``more than integrable", in a 
-sense that the number of conserved quantity is more than the system size. In this regard,
-varying the disorder lifts this ``more than integrablity," whereas varying the Kerr lifts
+$\delta_i = 0$, the system can be thought of as an interaction with one bright mode
+$b=(s_1+s_2+s_3+s_4)/2$ and the central mode. Thus every canonical operator for $n_s-1$ dark modes
+does not appear in the Hamiltonian, which gives $2n_s - 2$ conserved quantities.
+Along with the bright-mode occupation, this can be thought of as ``more than integrable", in the
+sense that the number of conserved quantities is more than the system size. In this regard,
+varying the disorder lifts this ``more than integrability," whereas varying the Kerr lifts
 the standard integrability. Thus, in this paper, the response under Kerr $K$ and disorder 
-$\delta_i$ is invesitaged.
+$\delta_i$ is investigated.
 
 \subsection{Calculation of Lyapunov Exponent}
-For lyapunov calculation, we follow the procedure of 
-Refs\cite{benettin1980lyapunov,yoshida1990,skokos2009lyapunov} by choosing
-a nomralized random complex vector $|\vec v(0)| = 1$ with $\epsilon$ to produce a perburtation 
+For the Lyapunov calculation, we follow the procedure of
+Refs.~\cite{benettin1980lyapunov,yoshida1990,skokos2009lyapunov} by choosing
+a normalized random complex vector $|\vec v(0)| = 1$ with $\epsilon$ to produce a perturbation
 to the initial condition as $\vec z_\epsilon(t)\equiv\vec z(0)+\epsilon\vec v(0)$. Then the 
-time evolution of the $\vec{z_\epsilon}(t)\approx \vec z(t)+\epsilon\vec v(t)$ is calculated up 
-to the first order of $\epsilon$. This is because we are interested in the following relation.
+time evolution of $\vec{z_\epsilon}(t)\approx \vec z(t)+\epsilon\vec v(t)$ is calculated up
+to first order in $\epsilon$. This is because we are interested in the following relation.
 \begin{align*}
     \lambda &= \lim_{T\rightarrow\infty}\log\left(\frac{1}{T}\lim_{\epsilon\rightarrow 0}
     \frac{|\vec{z_\epsilon}(T) - \vec z(T)|}{\epsilon}\right)\\
@@ -145,10 +152,10 @@ a fixed action sector, the following relation is used.
 \begin{equation*}
 \vec v^\dagger \cdot \vec z = 0
 \end{equation*}
-This is becuase as 
+This is because as
 $I(\vec z+\epsilon \vec v) \approx |\vec{z}|^2 + 2|\vec v^\dagger \cdot \vec z| = I_{init}$,
-the above relation guarantees the perturbe initial condition is also within the specified 
-action sector up to the first order of $\epsilon$.
+the above relation guarantees that the perturbed initial condition is also within the specified
+action sector to first order in $\epsilon$.
 
 The calculation is conducted in two steps, as discussed in 
 Appendix~\ref{app:classical_hamiltonian}. Specifically, 
@@ -159,7 +166,7 @@ Appendix~\ref{app:classical_hamiltonian}. Specifically,
 
 We calculate $\mathbf v(t)$ by differentiating the same steps used for $\mathbf z(t)$. However,
 instead of directly applying the Euler method, the numerical integration is done by 
-exponentiating finite difference to preserve the action. To be specific, from 
+exponentiating the finite-difference update to preserve the action. To be specific, from
 Equation~\eqref{eq:numerical-euler-eom}, 
 \begin{align*}
 \begin{pmatrix}
@@ -176,25 +183,25 @@ Equation~\eqref{eq:numerical-euler-eom},
     \vec{z_i}
 \end{pmatrix}
 \end{align*}
-. And as the $H_{kerr}$ is the function of $z_m$, we separate the evoluition following 
-Ref~\cite{yoshida1990} by applying $H_{kerr}$ for $dt/2$, $H_{free}$ for $dt$, and Kerr again 
+. And as $H_{kerr}$ is a function of $z_m$, we separate the evolution following
+Ref.~\cite{yoshida1990} by applying $H_{kerr}$ for $dt/2$, $H_{free}$ for $dt$, and Kerr again
 for $dt/2$. 
-Specifically, the above sequence is applied times with durations
+Specifically, the above sequence is applied three times with durations
 \begin{align*}
     dt=a\Delta t,\qquad b\Delta t,\qquad a\Delta t,
 \end{align*}
-where the values are from Ref ~\cite{yoshida1990} as follows.
+where the values are from Ref.~\cite{yoshida1990} as follows.
 \begin{align*}
     a=\frac{1}{2-2^{1/3}},
     \qquad
     b=1-2a.
 \end{align*}
 
-In addition, to prevent the normalization of the perturbation length growth, the length of 
-$\vec{v}$ is periodically noramzlied by $\Delta t_R$ following Ref.~\cite{benettin1980lyapunov}.
-The calculation of Lyapunov exponent is done following Ref.~\cite{skokos2009lyapunov}, 
-by dividing total time $T$ into $M\Delta t_R$, calcualte the 
-$\alpha_k = |\vec v(k\Delta t_R)|$, then estimate the final finite-time estimate of the maximal 
+In addition, to control the growth of the perturbation, the length of
+$\vec{v}$ is periodically normalized at intervals of $\Delta t_R$ following Ref.~\cite{benettin1980lyapunov}.
+The calculation of the Lyapunov exponent is done following Ref.~\cite{skokos2009lyapunov},
+by taking a total time $T$ of $M\Delta t_R$, calculating
+$\alpha_k = |\vec v(k\Delta t_R)|$, and then estimating the finite-time maximal
 Lyapunov exponent as 
 \begin{align*}
     \lambda(T)
@@ -202,7 +209,7 @@ Lyapunov exponent as
     \frac{1}{T}\sum_{k=1}^{M}\log\alpha_k
 \end{align*}.
 At each $(K,W)$, we average these estimates over the initial states and disorder realizations 
-to estimate $\lambda_{max} (T)$ Ref.~\cite{skokos2009lyapunov}, and report the result in 
+to estimate $\lambda_{max} (T)$ following Ref.~\cite{skokos2009lyapunov}, and report the result in
 $\mathrm{ms}^{-1}$.
 
 
@@ -210,20 +217,20 @@ $\mathrm{ms}^{-1}$.
 \label{sec:gap-ratio-method}
 
 We diagonalize Eq.~\eqref{eq:quantum-hamiltonian} in the fixed-$N = 3$ Fock basis. As discussed
-in Section~\ref{subsec:quantum-hamiltonian}, the statistics of energy level under different $K$
-and disroder stregnth $\delta_i$. In addition, owing to the scarcity of the number of energy
+in Section~\ref{subsec:quantum-hamiltonian}, we investigate the statistics of energy levels at different $K$
+and disorder strengths $\delta_i$. In addition, owing to the small number of energy
 levels due to the system size limitation, the level statistics of the matrix ensemble with 
-these two fixed parameters is investigated. 
+these two fixed parameters are investigated.
 
 The detailed procedure of the ensemble construction is as follows. First, four independent 
-numbers $\xi$ are randomly picked with the Gaussian probability weight. Next, the mean of 
-those numbers are subtraced to ensure $\sum_i \xi_i = 0$. Finally, the vector $\vec{\xi}$ is 
-(RMS) normalized such that $\sum_i\xi_i^2/n_s=1$ and then multiplied by disorder strenght $W$ as
+numbers $\xi$ are drawn from a Gaussian distribution. Next, the mean of
+those numbers is subtracted to ensure $\sum_i \xi_i = 0$. Finally, the vector $\vec{\xi}$ is
+(RMS) normalized such that $\sum_i\xi_i^2/n_s=1$ and then multiplied by the disorder strength $W$ as
 $\delta_i=W\xi_i$, so the disorder strength is the root-mean-square detuning of the four leaves.
 
 At fixed $\xi$, $K$, and $W$, we order all 35 energies and keep the central $60\%$ by discarding
 the seven levels at each edge, leaving 21 bulk levels. This central $60\%$ is termed 
-``bulk window'' below. The ramining consecutive energies give 20 spacings and 19 adjacent-gap 
+``bulk window'' below. The remaining consecutive energies give 20 spacings and 19 adjacent-gap
 ratios as follows.
 \begin{equation}
  d_n=\varepsilon_{n+1}-\varepsilon_n,\qquad
@@ -233,8 +240,8 @@ ratios as follows.
 
 \subsection{Numerical Verification of ETH}
 
-For ETH calculation, we choose the photon number of the central mode $n_m=m^\dagger m$
-as the observable. The matrix elements of the observable are calculated in the energy-eigenbasis
+For the ETH calculation, we choose the photon number of the central mode $n_m=m^\dagger m$
+as the observable. The matrix elements of the observable are calculated in the energy eigenbasis
 as follows.
 \begin{align*}
     H|E_a\rangle &= E_a|E_a\rangle,\\
@@ -252,10 +259,10 @@ same fixed photon-number sector as follows.
     n_\mathrm{mc}(E_a;\Delta E) &= \frac{1}{|\Gamma_a(\Delta E)|}\sum_{b\in\Gamma_a(\Delta E)}
     n_{bb}
 \end{align*}
-Using this definition, the diagonal term is compared by ploting $n_{aa}/N$ and 
+Using this definition, the diagonal term is compared by plotting $n_{aa}/N$ and
 $n_\mathrm{mc}(E_a;\Delta E)/N$ against the same energy $E_a$ to examine their difference 
-for each eigenstate. Note that we divided $n_{aa}$ and $n_\mathrm{mc}$ by total photon number 
-$N$. This is chosen to compare the  the Also, as in the level statitics investigation, we will
+for each eigenstate. Note that we divided $n_{aa}$ and $n_\mathrm{mc}$ by the total photon number
+$N$. Also, as in the level statistics investigation, we will
 use the eigenstates in the same bulk window (central $60\%$ of the spectrum) to quantify the 
 difference between $n_aa$ and $n_{mc}$ by calculating
 \begin{align*}
@@ -269,8 +276,8 @@ The occupation is divided by $N$ to compare different photon sectors.
 
 As a complementary perspective to the level statistics, we study how much the energy 
 eigenstates change under a small change of Kerr and disorder by measuring the fidelity 
-suscepttibility, or the norm of regularized adiabatic gauge potential (AGP) of 
-Ref.~\cite{pandey2020,kim2024}, which is recently suggested as an alterrnative measure of
+susceptibility, or the norm of the regularized adiabatic gauge potential (AGP) of
+Ref.~\cite{pandey2020,kim2024}, which has recently been suggested as an alternative measure of
 quantum chaos (see Appendix~\ref{app:agp} for details) 
 \cite{pandey2020, kim2024, karve2025adiabatic}.
 
@@ -281,7 +288,7 @@ Kerr $K$ and the four leaf detunings $\delta_i$,
     O_i &= \frac{\partial H}{\partial\delta_i} = s_i^\dagger s_i,\qquad i=1,\ldots,4
 \end{align*}
 . For each disorder realization $r$, the squared regularized AGP norm for each operator is 
-calculated as follows
+calculated as follows.
 \begin{align*}
     G_j^{(r)}(\mu)
     &= \frac{1}{D}\sum_n\sum_{a\neq n}
@@ -289,10 +296,10 @@ calculated as follows
     {((\Delta_{an}^{(r)})^2+\mu^2)^2}
     |\langle a^{(r)}|O_j|n^{(r)}\rangle|^2,
 \end{align*}
-, where $\Delta_{an}^{(r)}=E_a^{(r)}-E_n^{(r)}$. The calculation is done
-at $N=3$ photon sector with $\mu=5.915$ and $30$ kHz, the former is from the recipe of 
-Ref.~\cite{pandey2020}, and the latter from the experimental limitation imposed by coherence 
-of the device in Ref.~\cite{li2026cascaded}. Also, the AGP norm is averaged over disorder 
+where $\Delta_{an}^{(r)}=E_a^{(r)}-E_n^{(r)}$. The calculation is done
+in the $N=3$ photon sector with $\mu=5.915$ and $30$ kHz. The former follows the prescription of
+Ref.~\cite{pandey2020}, and the latter follows from the experimental limitation imposed by the coherence
+of the device in Ref.~\cite{li2026cascaded}. Also, the AGP norm is averaged over the disorder
 ensemble, which is sampled following the same procedure as in the level statistics analysis.
 
 \section{Results and Discussion}
@@ -318,14 +325,14 @@ defined by the bulk window of the quantum spectrum discussed in Methods.
 At $K=0$, the exponent stays at numerical zero, which is consistent with the linear and 
 integrable dynamics discussed in Methods. As expected from the argument in Methods, the
 rates are generally higher for finite Kerr and disorder. Notably, at $K=-50$ kHz, the Lyapunov
-exponentt increases from $3.34$ $\mathrm{ms}^{-1}$ at $W=10$ kHz to $8.31\ \mathrm{ms}^{-1}$ 
+exponent increases from $3.34$ $\mathrm{ms}^{-1}$ at $W=10$ kHz to $8.31\ \mathrm{ms}^{-1}$
 at $W=50$ kHz. It reaches the largest sampled value, $12.53$ $\mathrm{ms}^{-1}$, at $W=90$ kHz,
 and decreases to $8.86\ \mathrm{ms}^{-1}$ at $W=120$ kHz. This indicates that increasing 
-disorder does not increase the classical instability monotonically, forming a shape of 
+disorder does not increase the classical instability monotonically, forming a
 `chaotic island' in the chaotic phase diagram. 
 
-Meanwhile, the $W=0$ axis shows finite-time exponent of $1.21\ \mathrm{ms}^{-1}$ at $K=-50$ kHz
- and $T=4$ ms. This finite-time value is likely to be reflecting transient stretching rather 
+Meanwhile, the $W=0$ axis shows a finite-time exponent of $1.21\ \mathrm{ms}^{-1}$ at $K=-50$ kHz
+ and $T=4$ ms. This finite-time value likely reflects transient stretching rather
 than true chaotic behavior, which is revealed in Fig.~\ref{fig:classical-convergence} below. 
 \begin{figure}[!htbp]
     \centering
@@ -338,11 +345,11 @@ than true chaotic behavior, which is revealed in Fig.~\ref{fig:classical-converg
     \label{fig:classical-convergence}
 \end{figure}
 
-Fig.~\ref{fig:classical-convergence} plots the depenence of $\lambda_\mathrm{max}(T)$ on some
+Fig.~\ref{fig:classical-convergence} plots the dependence of $\lambda_\mathrm{max}(T)$ on some
 representative $(K, W)$ coordinates. For $(K, W) = (-50, 0)$, the decreasing tendency of 
 $\lambda_\mathrm{max}(T)$ is observed as $T$ is increased from $1\ \mathrm{ms}$ to 
-$4\ \mathrm{ms}$. On the contrary, for finite Kerr and disorder, not only $\lambda_\mathrm{max}(T)$s
-are larger but also their $T$-dependence is weaker. 
+$4\ \mathrm{ms}$. On the contrary, for finite Kerr and disorder, not only are the values of $\lambda_\mathrm{max}(T)$
+larger, but their $T$-dependence is also weaker.
 
 \subsection{Comparison of Classical and Quantum Chaos}
 
@@ -359,11 +366,11 @@ are larger but also their $T$-dependence is weaker.
 
 
 To examine quantum chaos, we first investigate the level statistics by plotting the distribution
-of unfolded spacing and gap ratio as discussed in Appendix~\ref{app:quantum_chaos}.
-The three representative Kerr strengths are chosen for $W=50$ kHz. In both distribution, as $k$
+of unfolded spacings and gap ratios as discussed in Appendix~\ref{app:quantum_chaos}.
+The three representative Kerr strengths are chosen for $W=50$ kHz. In both distributions, as $k$
 increases, the distribution deviates from the Poissonian form and approaches the GOE statistics, 
-indicating the onset of level repulsion and quantum chaos. The mean gap ratio for the 
-integrable point $K=0$, the intermediate point $K=-20$ kHz, the maximal $K=-50$ kHz, give
+indicating the onset of level repulsion and quantum chaos. The mean gap ratios for the
+integrable point $K=0$, the intermediate point $K=-20$ kHz, and the point $K=-50$ kHz are
 \begin{align*}
     \langle r\rangle &= 0.3899,\quad 0.4686,\quad 0.5184,
 \end{align*}
@@ -380,10 +387,10 @@ respectively.
 \end{figure}
 
 To plot the counterpart of the classical `chaos phase diagram', we conduct the full parameter 
-scan for mean gap rattio in Fig.~\ref{fig:gap-map}. At $K=-50$ kHz, the mean gap ratio 
-peaks occurs at $W=50$ kHz and then decreases at thte larger $W$, which is analogous to the
+scan for the mean gap ratio in Fig.~\ref{fig:gap-map}. At $K=-50$ kHz, the mean gap ratio
+peaks at $W=50$ kHz and then decreases at larger $W$, which is analogous to the
 case of classical chaos. Furthermore, increasing the ensemble from 48 to 128 patterns 
-reproduces the broad tendency at the original disorder values, suggestting that the observed 
+reproduces the broad tendency at the original disorder values, suggesting that the observed
 trend is not an artifact of the limited ensemble size.
 The $W=0$ values are omitted because the clean system has additional symmetries
 and degenerate sectors which are not separated in this level-statistics plot.
@@ -399,16 +406,16 @@ and degenerate sectors which are not separated in this level-statistics plot.
     \label{fig:chaos-comparison}
 \end{figure}
 
-Although the behavior of the mean gap ratio resembles that of Lyapunov exponent,
+Although the behavior of the mean gap ratio resembles that of the Lyapunov exponent,
 the classical and quantum maxima occur at different disorder strengths, as indicated in 
 Fig.~\ref{fig:chaos-comparison}. For example, changing $W$ from 50 to 90 kHz increases 
 the mean classical rate from $8.31$ to $12.53\ \mathrm{ms}^{-1}$, while the mean gap 
 ratio decreases from $0.5184$ to $0.4521$ in that interval.
 
-However, the different location of maxima do not contradict the BGS conjecture, as 
-the BGS conjecture applies to the ``fully chaotic'' regime\cite{bohigas1984,dalessio2016}.
-Thus this indicates that there could be a non-chaotic island in the phase space, which 
-prevents gap ratio from reaching the GOE value. Also, as argued in 
+However, the different locations of the maxima do not contradict the BGS conjecture, as
+the BGS conjecture applies to the ``fully chaotic'' regime~\cite{bohigas1984,dalessio2016}.
+Thus this indicates that there could be a non-chaotic island in phase space, which
+prevents the gap ratio from reaching the GOE value. Also, as argued in
 Ref.~\cite{karve2025adiabatic}, the Lyapunov exponent measures the deviation of chaotic
 trajectories whereas the gap ratio probes the mixing and repulsion of eigenstates.
 
@@ -427,8 +434,8 @@ trajectories whereas the gap ratio probes the mixing and repulsion of eigenstate
 We next compare the central-mode occupation in individual eigenstates with its
 local microcanonical value. Fig.~\ref{fig:eth-map} shows the mean absolute deviation
 $\Delta n_{\mathrm{ETH}}$ defined in Methods, with occupations divided by $N$. The region
-of small deviation again resembles the behavior of forming ``chaotic island,'' although 
-the exact location of minima is again slightly different from the Lyapunov exponent and 
+of small deviation again has the shape of a ``chaotic island,'' although
+the exact location of the minimum is again slightly different from the Lyapunov exponent and
 gap ratio.
 \begin{figure}[!htbp]
     \centering
@@ -443,11 +450,11 @@ gap ratio.
 
 Furthermore, to directly investigate the ETH ansatz (see Appendix~\ref{app:quantum_chaos}),
 the $n_m$ for each eigenstate is compared with the microcanonical value in 
-Fig.~\ref{fig:eth-eigenstates}. Notably, the fluctuation around microcanonical value decreases
-as the $K$ increases the, although it remains visible. Along with Fig.~\ref{fig:eth-map},
-it can be argued that smallest fluctuation is observed at the region with more GOE-like level 
+Fig.~\ref{fig:eth-eigenstates}. Notably, the fluctuation around the microcanonical value decreases
+as $K$ increases, although it remains visible. Along with Fig.~\ref{fig:eth-map},
+it can be argued that the smallest fluctuation is observed in the region with more GOE-like level
 statistics, while increasing the classical rate from $W=50$ to 90 kHz does not improve
-the ETH deviation. Although these is plausibly indicate a connection between ETH and BGS
+the ETH deviation. Although these results plausibly indicate a connection between ETH and the BGS
 conjecture, it should be noted that the numerical analysis done here is a finite-system 
 observation for $n_m$ at the stated energy resolution, rather than a demonstration that all 
 observables satisfy ETH in a large-system limit~\cite{dalessio2016,kim2014testing}.
@@ -465,15 +472,15 @@ observables satisfy ETH in a large-system limit~\cite{dalessio2016,kim2014testin
 \end{figure}
 
 Finally, to connect this comparison with the time evolution, the time evolution of $n_m$ with
-the Fock state $|2,1,0,0,0\rangle$ are invesigated in Fig.~\ref{fig:occupation}. Here,
-The horizontal infinite-time average is calculated from the spectrum.
-As obserbed in Fig.~\ref{fig:eth-eigenstates}, although oscillations remain in all three cases 
+the Fock state $|2,1,0,0,0\rangle$ is investigated in Fig.~\ref{fig:occupation}. Here,
+the horizontal infinite-time average is calculated from the spectrum.
+As observed in Fig.~\ref{fig:eth-eigenstates}, although oscillations remain in all three cases
 during the displayed 1 ms interval, the finite-Kerr traces have smaller fluctuations
 than the integrable example.
 
 
-Although the fluctuation reduces as the $K$ increases, the microcanonical average and
-the infinite-time average does not become identical. This is because the long-time value 
+Although the fluctuation decreases as $K$ increases, the microcanonical average and
+the infinite-time average do not become identical. This is because the long-time value
 weights the eigenstates by the initial overlaps, whereas the microcanonical value weights the 
 selected levels equally. 
 
@@ -490,11 +497,11 @@ selected levels equally.
 
 Finally, we examine the regularized RMS AGP norm with $\mu=5.915$ kHz as a possible 
 complementary measure of quantum chaos in Fig.~\ref{fig:agp-map}. Again, the AGP maximum 
-differs from the maxima of the other diagnostics, and strong line of maxima forms near the
+differs from the maxima of the other diagnostics, and a strong line of maxima forms near the
 integrable axis $W=0$. Specifically, along $K=-50$ kHz, its largest sampled value occurs at 
 $W=10$ kHz, where the RMS norm is $0.0299$ $\mathrm{kHz}^{-1}$. It decreases to $0.0254$
 $\mathrm{kHz}^{-1}$ at $W=50$ kHz and $0.0206$ $\mathrm{kHz}^{-1}$ at $W=90$ kHz, while 
-Lyapunov exponent is increasing. Thus, the largest regularized 
+the Lyapunov exponent is increasing. Thus, the largest regularized
 eigenstate response in this calculation occurs before the largest classical instability. 
 
 \begin{figure}[!htbp]
@@ -510,16 +517,16 @@ eigenstate response in this calculation occurs before the largest classical inst
     \label{fig:agp-classical}
 \end{figure}
 
-The dependence of the three diagonstics are compared as a function of $W$ at $K=-50$ kHz in 
+The dependence of the three diagnostics is compared as a function of $W$ at $K=-50$ kHz in
 Fig.~\ref{fig:agp-classical}. Although the qualitative behavior is similar in that all three 
-maximizes with certain disorder strength, the precise magnitude of their maxima differ 
+maximize at particular disorder strengths, the precise magnitudes of their maxima differ
 significantly. This difference follows from what the three quantities measure. The classical
-exponent measures stretching of nearby trajectories. On the contrary, gap ratio measures 
-how much nearby eigenstates mix and form level repulsion. Conversly, the AGP norm weights
+exponent measures stretching of nearby trajectories. On the contrary, the gap ratio measures
+how much nearby eigenstates mix and form level repulsion. Conversely, the AGP norm weights
 quantum matrix elements and energy differences through the chosen regularizer.
 
 In particular, its weight vanishes at exact degeneracy and is largest for energy differences 
-near $\mu$. Lifting the degeneracies near integrable line can therefore enhance the regularized
+near $\mu$. Lifting the degeneracies near the integrable line can therefore enhance the regularized
 response at small disorder, without requiring the classical stretching rate to be maximal there.
 The AGP norm also depends on the chosen perturbation operators and regularizer, as discussed in
 Ref.~\cite{pandey2020,kim2024}. At the fixed sector and regularizer used here, its RMS
@@ -565,20 +572,20 @@ limiting behavior.
 \section{Classical Chaos and Ergodicity}\label{app:classical_chaos}
 
 Loosely speaking, classical chaos is defined in terms of exponential divergence of 
-trajectory with slighly different initial condition (Lyapunov exponent). And the reason 
-why it is tied with ergodicity is that if the system is globally chaotic, the system is 
+trajectories with slightly different initial conditions (Lyapunov exponent). And the reason
+why it is tied to ergodicity is that if the system is globally chaotic, the system is
 ergodic. Also, as mixing is regarded as an engine for thermalization in most cases 
-(in a sense that the system loses the memory the initial condition), and there is a 
-theorem that ``strong global chaos" results in mixing, the core causal chain the 
-physicists often have is that if system has strong global chaos, it is mixing, 
+(in the sense that the system loses memory of the initial condition), and there is a
+theorem that ``strong global chaos" results in mixing, the core causal chain that
+physicists often have is that if the system has strong global chaos, it is mixing,
 and therefore the system is ergodic and thermalizes.
 % Review note: State a precise hypothesis for mixing. The Anosov-Sinai
 % theorem discussed below establishes ergodicity under its stated assumptions.
 \subsection{Microcanonical Average}
 
-The ``postulate of equal a priori probability" states the probability measure is 
+The ``postulate of equal a priori probability" states that the probability measure is
 equal in the entire phase space with a given macroscopic variable. But there is 
-nontrivial microcanonical measure $\mu_E(x)$ upon which the thermal value is defined
+a nontrivial microcanonical measure $\mu_E(x)$ upon which the thermal value is defined
 $$
 A_\mathrm{thermal} = \int_{\Gamma_E} A(x)d \mu_E(x)
 $$
@@ -588,17 +595,17 @@ $$
 % Review note: For each integrable observable, Birkhoff gives equality
 % with the ensemble average for \mu_E-almost every initial point of an
 % ergodic system. See https://doi.org/10.1073/pnas.17.2.656.
-The system is ergodic if ``the long-time average of an observable with any initial state is 
-identical to the ensemble average. So, in terms of flow $\Phi_t(x_0): X\times T\rightarrow X$, 
+The system is ergodic if the long-time average of an observable with any initial state is
+identical to the ensemble average. So, in terms of the flow $\Phi_t(x_0): X\times T\rightarrow X$,
 $$
 \bar{A}(x_0) = \lim_{T\rightarrow \infty} \frac{1}{T}\int^{T}_0 A(\Phi_t(x_0))dt 
 =  A_\mathrm{thermal}
 $$
 
-The formal definition is ``Time invariant subset of phase space should have a measure of either 
+The formal definition is ``A time-invariant subset of phase space should have a measure of either
 0 or 1." This indicates there should be only one invariant set with nontrivial probability 
-measure. This is tied with integrability, as integrable system has invariant sets with 
-non-zero measure so it means they are not ergodic. 
+measure. This is tied to integrability, as integrable systems have invariant sets with
+nonzero measure, so they are not ergodic.
 % Review note: An invariant set rules out ergodicity when its measure is
 % strictly between zero and one. The entire shell has measure one.
 % For a conserved quantity that varies on the shell and is not almost
@@ -607,38 +614,38 @@ Thus, this results in
 $$
 \lim_{T\rightarrow \infty} \frac{1}{T}\int^{T}_0 A(\Phi_t(x_0))dt =  \lim_{T\rightarrow \infty} \frac{1}{T}\int^{T}_0 \int_{\Gamma_E}A(x)d\mu_E(x)dt = A_\mathrm{thermal}
 $$
-Therefore, if the system is ergodic, it means the long time average of an observable is 
-thermal value.
+Therefore, if the system is ergodic, it means the long-time average of an observable is
+the thermal value.
 
 \subsection{Typicality}
 
-Typicality is a statement about a short time measurement, which is an additional assumption such 
-that the measure is essentially 1 for the set of equilbrium. Formally, for a macroscopic 
-observable $A(x)$, the typically states that
+Typicality is a statement about a short-time measurement, which is an additional assumption such
+that the measure is essentially 1 for the set of equilibrium states. Formally, for a macroscopic
+observable $A(x)$, typicality states that
 \begin{align*}
     &\Gamma_\mathrm{eq} = \{x\in \Gamma_E| |A(x) - A_\mathrm{thermal}|<\epsilon\}\\
     &\mu_E(\Gamma_\mathrm{eq}) \approx 1
-\end{align*}. Then in most time it is within $\Gamma_\mathrm{eq}$. 
+\end{align*}. Then most of the time it is within $\Gamma_\mathrm{eq}$.
 
 \subsection{Thermalization}
 This is related to the previously defined $\Gamma_\mathrm{thremal}$. 
 The precise definition of thermalization should mention which initial state is prepared, 
-which observable is observed, and in which timescale the observable approaches thermal value.
+which observable is observed, and on what timescale the observable approaches its thermal value.
 Specifically, this is often done by preparing an initial state inside a conserved set, 
 but outside $\Gamma_\mathrm{thremal}$. And $A(\Phi_t(x_0))$ is observed, and it should 
-approach thermal value in most time (although there should be recurrence). 
-Often it approaches to thermal value exponentially, but it is not a universal characteristic. 
-Also, equilibration does not necessarily mean thermalization
+approach the thermal value most of the time (although there should be recurrence).
+Often it approaches its thermal value exponentially, but it is not a universal characteristic.
+Also, equilibration does not necessarily mean thermalization.
 \subsection{Mixing}
-The system has ``mixing" property when, for any $A, B \subset \Gamma_E$,
+The system has the ``mixing" property when, for any $A, B \subset \Gamma_E$,
 $$
 \lim_{t\rightarrow\infty}\mu(\Phi_t(A)\cap B) = \mu(A) \mu(B)
 $$
 This formula is tied to the notion of ``phase space filamentation"; the statistical independence 
 in the formula guarantees that the probability measure to be in $B$ only relies on $\mu(B)$ 
-(in a sense of conditional probability) and becomes uncorrelated with $A$. 
-This is often practically regarded as an engine of thermalizaion, in regard that the system
-gets rid of the memory of initial state. 
+(in the sense of conditional probability) and becomes uncorrelated with $A$.
+This is often practically regarded as an engine of thermalization, in the sense that the system
+gets rid of the memory of the initial state.
 
 Meanwhile, one interesting consequence related to mixing is that the system is ergodic if and only
 if
@@ -648,8 +655,8 @@ $$
 . This can be derived as follows.
 
 \begin{proof}
-($\Rightarrow$) Let infinite time average of $f(x)$ be $f^*(x)$. Then $f^*(\Phi_s(x)) = f^*(x)$ 
-as the the diverging denominator make error 0. Thus, $E_c = \{x \mid f^*(x) = c\}$ is 
+($\Rightarrow$) Let the infinite-time average of $f(x)$ be $f^*(x)$. Then $f^*(\Phi_s(x)) = f^*(x)$
+as the diverging denominator makes the error vanish. Thus, $E_c = \{x \mid f^*(x) = c\}$ is
 time-invariant as shown above, and concomitantly, by ergodicity, $\mu(E_c)$ is 1 or 0. 
 Now as $f$, use $\mathbf{1}_B(x)$, which is 1 iff $x \in B$. 
 Then $\lim_{T\to\infty}\frac{1}{T}\int_0^T \mathbf{1}_B(\Phi_t (x))dt = \mu(B)$. 
@@ -661,9 +668,9 @@ Thus,
   &= \left(\lim_{T\to\infty}\frac{1}{T}\int_0^T \mu(A\cap \Phi_{-t}(B))dt\right) \\
  &= \int_A \mu(B)\,d\mu(x)= \mu(B)\mu(A)
 \end{align*} 
-($\Leftarrow$) Just insert invariant set to the identity. Let such invariant set $E$. 
+($\Leftarrow$) Just insert an invariant set into the identity. Let $E$ be such an invariant set.
 Then $\mu(E) = \mu(E)^2$ such that it is either 0 or 1. 
-Also, note that mixing is stronger constraint than ergodicity. 
+Also, note that mixing is a stronger constraint than ergodicity.
 If the system is mixing, then it means the system is ergodic. 
 But as shown above, the converse is not true.
 \end{proof}
@@ -671,11 +678,11 @@ But as shown above, the converse is not true.
 \subsection{Classical Chaos}
 Actually, and surprisingly, there is no single, universally agreed-upon definition of 
 `classical chaos' across mathematics and physics. Here, I only introduce 
-measure-theoretic definition of classical chaos, but there are other definitions such as 
-Devaney Chaos\cite{banks1992devaney}. 
+a measure-theoretic definition of classical chaos, but there are other definitions such as
+Devaney chaos~\cite{banks1992devaney}.
 
-In physics, the chaos is usually defined with microcanonical shell $\Gamma_E$ with 
-the invariant measure $\mu_E$, as an exponential instability represented by Lyapunov exponent. 
+In physics, chaos is usually defined on the microcanonical shell $\Gamma_E$ with
+the invariant measure $\mu_E$, as an exponential instability represented by the Lyapunov exponent.
 More formally, the dynamics on $\Gamma_E$ is chaotic if there exists a measurable subset 
 $U \subset \Gamma_E$ with $\mu_E(U) > 0$ such that the maximal Lyapunov exponent satisfies 
 $\lambda_{\mathrm{max}}(x) > 0$ for all $x \in U$.
@@ -683,7 +690,7 @@ $\lambda_{\mathrm{max}}(x) > 0$ for all $x \in U$.
 The system is ``globally chaotic" if 
 $\lambda_\mathrm{max}(x)>0 \quad\forall x\in \Gamma_E$. 
 The claim is that if the system is ``globally chaotic", 
-the system is ergodic. This is proven by Hopf argument, which is out of scope.
+the system is ergodic. This is proven by the Hopf argument, which is out of scope.
 % Review note: A positive maximal Lyapunov exponent at every point does
 % not imply ergodicity. Two uncoupled geodesic flows on closed surfaces
 % of constant negative curvature have an unstable direction everywhere
@@ -707,18 +714,18 @@ conservation,
 
 \subsection{BGS Conjecture}
 
-The conjecture states that if system is classically chaotic, then the 
-quantized hamiltonian should follow the statistics suggested by GOE/GUE ensemble  
+The conjecture states that if the system is classically chaotic, then the
+quantized Hamiltonian should follow the statistics suggested by the GOE/GUE ensembles
 \cite{dalessio2016, bohigas1984}. 
 
 Although the statement sounds simple, the actual statement is more subtle. This is because
-the conjecture is about a single chaotic Hamiltonian, whose stattistics is subtle to define.
-Te actual statement of BGS conjecture is as follows. 
+the conjecture is about a single chaotic Hamiltonian, whose statistics are subtle to define.
+The actual statement of the BGS conjecture is as follows.
 
 \begin{mybox}[BGS Conjecture.]
     For a quantum system whose classical counterpart is chaotic, the unfolded energy spectrum
-    for a irreducible symmetry sector has the same local spectral fluctuation statistics 
-    as a random matrix from the appropriate Gaussian random matrix emsemble in the 
+    for an irreducible symmetry sector has the same local spectral fluctuation statistics
+    as a random matrix from the appropriate Gaussian random matrix ensemble in the
     semiclassical limit.
 \end{mybox}
 
@@ -727,7 +734,7 @@ Te actual statement of BGS conjecture is as follows.
     \item if the system has time reversal symmetry, the appropriate ensemble is GOE/GSE
     \item if the system has no time reversal symmetry, the appropriate ensemble is GUE.
  \end{itemize} 
- When there is a intenal symmtery such as spin, the GSE could be the appropriate ensemble.
+ When there is an internal symmetry such as spin, the GSE could be the appropriate ensemble.
  Otherwise, the appropriate ensemble is GOE. In this paper, we only consider the case of GOE,
  as the system has time reversal symmetry and no internal symmetry. 
 
@@ -735,7 +742,7 @@ Meanwhile, the conjecture requires ``unfolded energy spectrum", which makes the 
 conjecture nontrivial. The physical intuition behind the unfolding is that the conjecture
 deals with the local fluctuation of the energy spectrum, so the global density of states 
 should be removed. The unfolding is done by the following procedure. 
-First, the microscopic density of states and the corresponding culumative density of states 
+First, the microscopic density of states and the corresponding cumulative density of states
 are defined as
 \begin{align*}
 \rho(E) &= \sum_n \delta(E - E_n)\\
@@ -750,15 +757,15 @@ Third, define the unfolding map as
 \begin{align*}
 \tilde{E}_n = \bar{N}(E_n)
 \end{align*}
-Althogh this procedure looks handwavy and ad hoc, it is (qualitatively) justified by the
+Although this procedure looks handwavy and ad hoc, it is (qualitatively) justified by the
 semiclassical ($\hbar\rightarrow 0$) Gutzwiller trace formula 
 \cite{gutzwiller1971} as
 \begin{align*}
 \rho(E) \simeq \bar{\rho}(E) + \sum_p A_p(E)\cos\left(\frac{S_p(E)}{\hbar} - \frac{\pi}{2}\mu_p\right)
 \end{align*}
 
-Having defined the unfolding, the conjecture states that the local fluctuation of the 
-unfolded follows the statistics of random matrix ensemble. Consiering GOE as an example,
+Having defined the unfolding, the conjecture states that the local fluctuations of the
+unfolded spectrum follow the statistics of a random matrix ensemble. Considering the GOE as an example,
 the probability measure of the $N\times N$ real symmetric matrix $H$ is defined as
 \begin{align*}
     d\mu(H) = \frac{1}{Z_N}\exp{-\frac{N}{4}\mathrm{Tr} M^2} dM
@@ -781,12 +788,12 @@ in the large-$N$ limit, obtained by ensemble averaging.
 
 \subsection{Berry--Tabor Conjecture}
 The Berry--Tabor conjecture states that if the system is classically integrable, the 
-quantized hamiltonian should show Poissonian statistics. The precise statement is analogous
-to the BGS conjecture in a sense that it is about the local fluctuation of the unfolded 
+quantized Hamiltonian should show Poissonian statistics. The precise statement is analogous
+to the BGS conjecture in the sense that it is about the local fluctuation of the unfolded
 spectrum. 
 \begin{mybox}[Berry--Tabor Conjecture.]
     For a quantum system whose classical counterpart is integrable, the unfolded energy 
-    spectrum for a irreducible symmetry sector has the same local spectral fluctuation 
+    spectrum for an irreducible symmetry sector has the same local spectral fluctuation
     statistics as a Poisson process in the semiclassical limit.
 \end{mybox}
 
@@ -797,16 +804,16 @@ The necessity of the unfolding is circumvented by using the gap ratio, which is 
 r_n = \frac{\min(\delta_n, \delta_{n-1})}{\max(\delta_n, \delta_{n-1})}
 \end{align*}
 where $\delta_n = E_{n+1} - E_n$ is the $n$-th energy gap. 
-The reason why the gap ratio is useful is because it does not require unfolding yet gives the
-essentially same statistics as the unfolded gap ratio. 
+The reason why the gap ratio is useful is that it does not require unfolding yet gives
+essentially the same statistics as the unfolded gap ratio.
 \begin{proof}
-suppose the unfolded energy spectrum is $\tilde{E}_n = \bar{N}(E_n)$. Then the energy 
+Suppose the unfolded energy spectrum is $\tilde{E}_n = \bar{N}(E_n)$. Then the energy
 difference in the unfolded spectrum is expressed as 
 \begin{align*}
 s_n &= \tilde{E}_{n+1} - \tilde{E}_n = \bar{N}(E_{n+1}) - \bar{N}(E_n)\\
 & =\int^{E_{n+1}}_{E_n} \bar{\rho}(E)dE 
 \end{align*}
-By mean value theorem, there exists $E_n^* \in (E_n, E_{n+1})$ such that
+By the mean value theorem, there exists $E_n^* \in (E_n, E_{n+1})$ such that
 \begin{align*}
     s_n = \bar{\rho}(E_n^*)\delta_n
 \end{align*}
@@ -817,7 +824,7 @@ So, the ratio of the unfolded energy spectrum is
 \end{align*}
 provided that the smooth density does not change much in the energy window of interest.
 \end{proof}
-The derived gap ratio distribution for GOE and Poissonian statistics are as follows\cite{dalessio2016}.
+The derived gap ratio distributions for GOE and Poissonian statistics are as follows~\cite{dalessio2016}.
 \begin{align*}
 P_\mathrm{GOE}(r) &= \frac{27}{4}\frac{r + r^2}{(1+r+r^2)^{5/2}}\\
 P_\mathrm{Poisson}(r) &= \frac{2}{(1+r)^2}
@@ -825,9 +832,9 @@ P_\mathrm{Poisson}(r) &= \frac{2}{(1+r)^2}
 
 \subsection{Chaotic Eigenfunction}
 
-Aforementioned BGS/Berry--Tabor conjectures is about eigenvalue statistics and thus do not 
+The BGS and Berry--Tabor conjectures are about eigenvalue statistics and thus do not
 determine eigenvector statistics. Nonetheless, there is a heuristic argument based 
-on the notion of integrability and randomness\cite{dalessio2016}.
+on the notion of integrability and randomness~\cite{dalessio2016}.
 
 The argument states that if an integrable quantum system has a set of commuting conserved 
 quantities, and the perturbation commutes with those quantities, then the perturbation 
@@ -837,9 +844,9 @@ For a perturbation $H+gV$, if $[Q_a,V]=0$, then
 \begin{align*}
 (q_a(m)-q_a(n))V_{mn}=0,
 \end{align*}
-, where $V_{mn}=\langle m|V|n\rangle$. So states with different values of any conserved 
+where $V_{mn}=\langle m|V|n\rangle$. So states with different values of any conserved
 quantity cannot mix through this perturbation. However, this does not prohibit mixing 
-between states that have the same values of all thesequantities.
+between states that have the same values of all these quantities.
 
 On the other hand, within a fixed symmetry sector of a chaotic many-body system, 
 nearby eigenstates can be very sensitive to a small perturbation. 
@@ -862,7 +869,7 @@ Therefore, for neighboring levels, the perturbative mixing parameter scales as
 . This suggests that even a small fixed perturbation can strongly mix nearby eigenstates 
 in the thermodynamic limit. However, the assumption that the weight is spread over 
 exponentially many states is additional; it does not follow from completeness alone. 
-So this estimate motivates sensitivity to perturbations, but itdoes not prove 
+So this estimate motivates sensitivity to perturbations, but it does not prove
 random-vector statistics.
 
 For GOE/GUE matrices, the eigenvector statement follows directly from the orthogonal/unitary 
@@ -877,7 +884,7 @@ as a random unit vector such that
 \begin{align*}
 \frac{1}{D^2}\sum_{m,n}(\psi_i^m)^*(\psi_j^n) = \frac{1}{D}\delta_{mn}\delta_{ij}
 \end{align*}
-where $m$, $n$ denotes the eigenstate index, $i$, $j$ the matrix index, and $D$ the hilbert
+where $m$, $n$ denote the eigenstate indices, $i$, $j$ the component indices, and $D$ the Hilbert
 space dimension \cite{dalessio2016}. 
 Thus, it can be written that
 \begin{align*}
@@ -885,7 +892,7 @@ Thus, it can be written that
 = \sum_i O_i^2 \sum_{m,n}{|\psi_i^m|^2 |\psi_i^n|^2}
 = \frac{1}{\mathcal{D}}\sum_{i}{O_i^2}.
 \end{align*}
-. This gives the variance of $O_{mn}$ for a given random matrix. Also, for a diagonal component,
+This gives the variance of $O_{mn}$ for a given random matrix. Also, for a diagonal component,
 \begin{align*}
 \frac{1}{D}\sum_{m}O_{mm} = \frac{1}{D}\sum_{i}O_i
 \end{align*}
@@ -893,37 +900,37 @@ such that
 \begin{align*}
 O_{mn}\approx \frac{1}{D}\sum_{i}O_i \delta_{mn} + \sqrt{\frac{1}{\mathcal{D}}\sum_{i}O_i^2} R_{nm}
 \end{align*}
-, where $R_{mn}$ is the random variable related to the corresponding matrix ensemble.
+, where $R_{mn}$ is a random variable related to the corresponding matrix ensemble.
 
 \subsection{Eigenstate Thermalization Hypothesis}
 
-For thermal system, eigenstate is such that it already gives a thermal value for a 
-local observable. So it is not something has to do with the dynamics of state, but 
-rather it states eigenstate already gives thermal value. Here, thermal value denotes 
-microcanonical one. So, 
+For a thermal system, an eigenstate is such that it already gives a thermal value for a
+local observable. So it is not something that has to do with the dynamics of the state, but
+rather it states that an eigenstate already gives a thermal value. Here, the thermal value denotes
+the microcanonical one. So,
 $$
 O_\mathrm{thermal}(E) = \frac{1}{N(E, \delta E)}\sum_{k, |E_k-E|<\delta E/2}O_{kk}
 $$
-. And eigenstate thermalization hypothesis is about the individual diagonal element of 
-local observable; specifically, ETH hypothesizes that
+. And the eigenstate thermalization hypothesis is about the individual diagonal element of
+a local observable; specifically, ETH hypothesizes that
 $$
 O_{nn} \approx O_\mathrm{thermal}(E_n)
 $$
-. This hypothesis explains thermalization of local observable for
+. This hypothesis explains thermalization of a local observable for
 $$
 \langle O(t)\rangle = \sum_n |c_n|^2 O_{nn} + 
 \sum_{m\neq n}c_m^* c_n e^{i(E_m - E_n)t}O_{mn}
 $$
-, and disregarding degeneracy, by dephasing, the long time average just becomes the 
-weighted sum of thermodynamic value of each energy. And here is another hypothesis 
-introduced, which is the energy distribution is narrow. Then it actually becomes the 
+, and disregarding degeneracy, the long-time average after dephasing just becomes the
+weighted sum of thermodynamic values at each energy. And here is another hypothesis
+introduced, which is that the energy distribution is narrow. Then it actually becomes the
 thermodynamic value.
-Now, for off diagonal terms, from
+Now, for off-diagonal terms, we have
 $$
-\sum_{m\neq n}|O_{mn}|^2 = \langle n|O^2|n\rangle - |O_{nn}|^2
+\sum_{m\neq n}|O_{mn}|^2 = \langle n|O^2|n\rangle - |O_{nn}|^2.
 $$
-, which basically says the variance of $O$ on $n$ limits the sum of off-diagonal terms 
-of $O$. So average value of off-diagonal term scales $\sim 1/N$.
+This basically says the variance of $O$ in state $n$ limits the sum of off-diagonal terms
+of $O$. So the average value of an off-diagonal term scales $\sim 1/N$.
 Likewise, 
 \begin{align*}
 &\sum_{m\neq n}|O_{mn}|^2e^{-i(E_m - E_n)t} = \langle n|O(t) O(0)|n\rangle - 
@@ -931,12 +938,12 @@ Likewise,
 &-\left.\frac{d^2}{dt^2}\langle n |O(t)O(0)|n\rangle_c\right|_{t = 0} = 
 \langle n |[H, O]^\dagger [H, O]|n\rangle = \sum_{m\neq n}|O_{mn}|^2(E_m - E_n)^2
 \end{align*}
-This indicates that the distribution of $O_{mn}$ for given energy difference 
-determines the correlation of the local observable. and energy-difference weighted sum 
+This indicates that the distribution of $O_{mn}$ for a given energy difference
+determines the correlation of the local observable, and the energy-difference-weighted sum
 gives the second derivative at $t = 0$. For a local operator, the commutator is in 
 general independent of system size, so this relation in general sets the limit on 
 $\sum_{m\neq n}|O_{mn}|^2(E_m - E_n)^2$. So, this roughly reveals the distribution 
-of $O_{mn}$ on energy difference $E_m - E_n$ gives the time corelation. So one natural 
+of $O_{mn}$ as a function of the energy difference $E_m - E_n$ gives the time correlation. So one natural
 hypothesis would be in a 
 
 \newpage
@@ -951,7 +958,7 @@ the quadratures satisfy
  a_j=\frac{\hat q_j+i\hat p_j}{\sqrt{2}},\qquad
  a_j^\dagger a_j=\frac{\hat q_j^2+\hat p_j^2+i[\hat q_j,\hat p_j]}{2}.
 \end{equation*}
-If we only consider normal ordered quantum Hamiltonian is normal ordered to avoid ordering
+If we consider a normal-ordered quantum Hamiltonian to avoid ordering
 ambiguity, its coherent-state symbol is obtained by replacing $a_j$ and $a_j^\dagger$ with 
 $\alpha_j$ and $\alpha_j^*$, respectively. The normal-ordered Kerr term gives 
 $a_m^{\dagger 2}a_m^2\rightarrow |\alpha_m|^4$. In quadratures the classical Hamiltonian is
@@ -961,13 +968,13 @@ $a_m^{\dagger 2}a_m^2\rightarrow |\alpha_m|^4$. In quadratures the classical Ham
  +g\sum_{i=1}^{n_s}(q_m q_{s_i}+p_m p_{s_i}).
 \end{equation*}
 
-The canonical action--angle coordinates of a single harmonic oscaillator are~\cite{goldsteinclassicalmechanics}
+The canonical action--angle coordinates of a single harmonic oscillator are~\cite{goldsteinclassicalmechanics}
 \begin{equation*}
  q_j=\sqrt{2I_j}\cos\theta_j,\qquad
  p_j=-\sqrt{2I_j}\sin\theta_j.
 \end{equation*}
 Equivalently,
-$z_j=\sqrt{I_j}\exp(-i\theta_j)$. In this coordinage, the Hamiltonian is expressed as
+$z_j=\sqrt{I_j}\exp(-i\theta_j)$. In these coordinates, the Hamiltonian is expressed as
 \begin{equation}
  H_{\mathrm{cl}}
  =\frac{K}{2}I_m^2
@@ -983,7 +990,7 @@ $\phi_i=\theta_{s_i}-\Theta$. Then
 \end{equation*}
 As a common phase shift is cyclic, the corresponding conjugate quantity $I_\mathrm{tot}$
 is conserved. This is also revealed in a quantum Hamiltonian, as the quantum counterpart of
-$I_\mathrm{tot}$ is the the total number operator
+$I_\mathrm{tot}$ is the total number operator
 $\hat N=m^\dagger m+\sum_i s_i^\dagger s_i$, which is conserved. Therefore, in the main 
 calculation we set $I_{\mathrm{tot}}=3$ to match the $N=3$ spectrum. In this case, note that
 the central action is $I_m=3-\sum_i I_{s_i}$ and four leaf actions and relative phases specify 
@@ -992,13 +999,13 @@ under the Hamiltonian.
 
 
 \subsection{Numerical Calculation of Classical Dynamics}
-To calculate classical trajectory, we use complex number $z_j=\sqrt{I_j}\exp(-i\theta_j)$.
+To calculate the classical trajectory, we use the complex amplitude $z_j=\sqrt{I_j}\exp(-i\theta_j)$.
 Specifically, as 
 \begin{align*}
 gz_m^* z_s + c.c &= \operatorname{Re}[g\sqrt{I_m I_s}e^{i(\theta_m-\theta_s)}] \\
 &= 2g\sqrt{I_m I_s}\cos{(\theta_m-\theta_s)}
 \end{align*}
-and $I_i = z_i^* z_i$, the classical hamiltonian in equation~\eqref{eq:classical-hamiltonian}
+and $I_i = z_i^* z_i$, the classical Hamiltonian in Eq.~\eqref{eq:classical-hamiltonian}
 can be expressed as
 \begin{align*}
 H = \begin{pmatrix}
@@ -1049,7 +1056,7 @@ K|z_m|^2 & 0\\
 
 
 The dynamical process during $dt$ is therefore separated into the linear part evolved by 
-$H_\mathrm{free}$ and the nonlinear `kick back' due to Kerr. Thus, in numerics, we approximate
+$H_\mathrm{free}$ and the nonlinear `kick back' due to Kerr. Thus, in the numerical calculation, we approximate
 \begin{align}
 \begin{pmatrix}
     z_m(t+\Delta t)\\
@@ -1068,7 +1075,7 @@ $H_\mathrm{free}$ and the nonlinear `kick back' due to Kerr. Thus, in numerics, 
     \vec{z_i}
 \end{pmatrix}\label{eq:numerical-euler-eom}
 \end{align}
-to calculate the classical trajectory of the state in $z$ coordinate, where 
+to calculate the classical trajectory of the state in the $z$ coordinates, where
 \begin{equation*}
 H_\mathrm{Kerr} = \begin{pmatrix}
 K|z_m|^2 & 0\\
@@ -1161,16 +1168,16 @@ unit direction $\vec u$, the squared norm is $\sum_{ij}u_iG_{ij}u_j$.
 \newpage
 \section{AI Statement}
 
-\subsection{Human Written AI Statemen}
+\subsection{Human-Written AI Statement}
  
-Every sentence, except for the subsection following that summarizes how we use AI for this 
-paper is written by human. AI's feedback is sometimes applied after human revision.
-For the detailed contribution of AI, refer to the following subsection and the github page:
-[GITHUB LINK] that contains all the commit history for this paper.
+Every sentence, except those in the following subsection summarizing how we used AI for this
+paper, is written by a human. AI's feedback is sometimes applied after human revision.
+For the detailed contribution of AI, refer to the following subsection and the GitHub page:
+[GITHUB LINK] that contains the full commit history for this paper.
 
 Also, in the course of coding up the base files, the auto-completion of VS Code was frequently 
 used to assist with writing repetitive code patterns, boilerplate sections, and docstrings for
-functtions and modules.
+functions and modules.
 
 \subsection{AI's Summary of AI Usage}
 
