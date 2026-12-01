@@ -1,5 +1,7 @@
 import numpy as np
 
+from hamiltonian import central_boson_hamiltonian
+
 def bulk_slice(dimension, edge_fraction):
     """Discard the supplied fraction of levels from each end of a spectrum."""
     if not 0 <= edge_fraction < 0.5:
@@ -33,3 +35,61 @@ def mean_gap_ratio(energies, edge_fraction, gap_tolerance_khz=1e-10):
     if len(ratios) == 0:
         return np.nan
     return float(np.mean(ratios))
+
+
+def gap_ratio_scan_at_fixed_disorder(photon_number,
+                                     number_of_leaves,
+                                     g_list,
+                                     kerr_values_khz,
+                                     disorder_strength_khz,
+                                     disorder_patterns,
+                                     edge_fraction,
+                                     gap_tolerance_khz):
+    
+    number_of_patterns = len(disorder_patterns)
+    gap_ratios_by_pattern = np.zeros((len(kerr_values_khz), number_of_patterns))
+
+    for kerr_index, kerr_khz in enumerate(kerr_values_khz):
+        for pattern_index, pattern in enumerate(disorder_patterns):
+            leaf_detunings_khz = disorder_strength_khz * pattern
+            hamiltonian_matrix = central_boson_hamiltonian(
+                N=photon_number,
+                number_of_leaves=number_of_leaves,
+                g_list=g_list,
+                K=kerr_khz,
+                delta_list=leaf_detunings_khz,
+                return_basis=False,
+            )
+            energies_khz = np.linalg.eigvalsh(hamiltonian_matrix)
+            gap_ratios_by_pattern[kerr_index, pattern_index] = mean_gap_ratio(
+                energies_khz, edge_fraction, gap_tolerance_khz
+            )
+
+    mean_gap_ratios = np.mean(gap_ratios_by_pattern, axis=1)
+    if number_of_patterns > 1:
+        standard_errors = np.std(gap_ratios_by_pattern, axis=1, ddof=1)
+        standard_errors /= np.sqrt(number_of_patterns)
+    else:
+        standard_errors = np.full(len(kerr_values_khz), np.nan)
+    return gap_ratios_by_pattern, mean_gap_ratios, standard_errors
+
+
+def select_comparison_kerr_indices(kerr_values_khz,
+                                   mean_gap_ratios):
+    
+    kerr_values_khz = np.asarray(kerr_values_khz)
+    mean_gap_ratios = np.asarray(mean_gap_ratios)
+    
+    integrable_index = list(kerr_values_khz).index(0.0)
+    maximum_gap_index = int(np.argmax(mean_gap_ratios))
+    
+    intermediate_target = (
+        mean_gap_ratios[integrable_index] + mean_gap_ratios[maximum_gap_index]
+    ) / 2
+    
+    distances_from_target = np.abs(mean_gap_ratios - intermediate_target)
+    distances_from_target[integrable_index] = np.inf
+    distances_from_target[maximum_gap_index] = np.inf
+    intermediate_index = int(np.argmin(distances_from_target))
+    selected_indices = [integrable_index, intermediate_index, maximum_gap_index]
+    return selected_indices, float(intermediate_target)
