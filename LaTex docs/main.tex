@@ -1,6 +1,10 @@
 \documentclass[12pt,letterpaper]{article}
 \usepackage{amsmath,amssymb,graphicx,verbatim,hyperref,amsthm}
 \usepackage{framed}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.8}
 % ----------------For theorem and claims
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
@@ -265,8 +269,10 @@ The occupation is divided by $N$ to compare different photon sectors.
 
 As a complementary perspective to the level statistics, we study how much the energy 
 eigenstates change under a small change of Kerr and disorder by measuring the fidelity 
-instability, or the norm of regularized adiabatic gauge potential (AGP) of 
-Ref.~\cite{pandey2020,kim2024} (see Appendix~\ref{app:agp} for details).
+suscepttibility, or the norm of regularized adiabatic gauge potential (AGP) of 
+Ref.~\cite{pandey2020,kim2024}, which is recently suggested as an alterrnative measure of
+quantum chaos (see Appendix~\ref{app:agp} for details) 
+\cite{pandey2020, kim2024, karve2025adiabatic}.
 
 Specifically, at fixed $\vec{\xi}$, we use the five perturbation operators for changing
 Kerr $K$ and the four leaf detunings $\delta_i$,
@@ -291,29 +297,257 @@ ensemble, which is sampled following the same procedure as in the level statisti
 
 \section{Results and Discussion}
 \subsection{Lyapunov Exponent and Classical Chaos}
-placeholder1
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/classical_map.pdf}
+    \caption{Classical finite-time Lyapunov exponent at fixed total action 3.
+    (a) Parameter scan at $T=4$ ms. (b) A finer disorder scan at $K=-50$ kHz.
+    Each mean uses eight initial conditions for each of 48 disorder realizations.
+    Error bars are estimated by the standard error over the ensemble average. 
+    At $W=0$, all groups have the same Hamiltonian and differ only in initial conditions.}
+    \label{fig:classical-map}
+\end{figure}
+
+We first investigate the classical dynamics at fixed total action $I_{\rm tot}=3$.
+Fig.~\ref{fig:classical-map} shows the mean finite-time maximal Lyapunov exponent at $T=4$ ms. 
+At each parameter point, 8 initial conditions are sampled for each of the same 48 disorder 
+realizations, giving 384 trajectories. The initial energies are restricted to the interval 
+defined by the bulk window of the quantum spectrum discussed in Methods. 
+
+
+At $K=0$, the exponent stays at numerical zero, which is consistent with the linear and 
+integrable dynamics discussed in Methods. As expected from the argument in Methods, the
+rates are generally higher for finite Kerr and disorder. Notably, at $K=-50$ kHz, the Lyapunov
+exponentt increases from $3.34$ $\mathrm{ms}^{-1}$ at $W=10$ kHz to $8.31\ \mathrm{ms}^{-1}$ 
+at $W=50$ kHz. It reaches the largest sampled value, $12.53$ $\mathrm{ms}^{-1}$, at $W=90$ kHz,
+and decreases to $8.86\ \mathrm{ms}^{-1}$ at $W=120$ kHz. This indicates that increasing 
+disorder does not increase the classical instability monotonically, forming a shape of 
+`chaotic island' in the chaotic phase diagram. 
+
+Meanwhile, the $W=0$ axis shows finite-time exponent of $1.21\ \mathrm{ms}^{-1}$ at $K=-50$ kHz
+ and $T=4$ ms. This finite-time value is likely to be reflecting transient stretching rather 
+than true chaotic behavior, which is revealed in Fig.~\ref{fig:classical-convergence} below. 
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/classical_convergence.pdf}
+    \caption{Observation-time dependence and distribution of classical rates.
+    (a) Mean estimates at $T=1,2,4$ ms for the labeled $(K,W)$ in kHz, with
+    standard errors over disorder realizations. (b) Cumulative distributions of
+    the 384 trajectory estimates at $T=4$ ms. The same trajectories are used at
+    the three observation times.}
+    \label{fig:classical-convergence}
+\end{figure}
+
+Fig.~\ref{fig:classical-convergence} plots the depenence of $\lambda_\mathrm{max}(T)$ on some
+representative $(K, W)$ coordinates. For $(K, W) = (-50, 0)$, the decreasing tendency of 
+$\lambda_\mathrm{max}(T)$ is observed as $T$ is increased from $1\ \mathrm{ms}$ to 
+$4\ \mathrm{ms}$. On the contrary, for finite Kerr and disorder, not only $\lambda_\mathrm{max}(T)$s
+are larger but also their $T$-dependence is weaker. 
+
 \subsection{Comparison of Classical and Quantum Chaos}
-placeholder2
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/level_statistics.pdf}
+    \caption{Level statistics at the three representative points with $W=50$ kHz.
+    The upper row shows unfolded spacings with the Poisson distribution and GOE
+    Wigner surmise. The lower row shows adjacent-gap ratios from the raw levels.
+    Each column combines 48 realizations, giving 960 bulk spacings and 912 ratios.
+    The same central 21 levels are used in each spectrum.}
+    \label{fig:level-statistics}
+\end{figure}
+
+
+To examine quantum chaos, we first investigate the level statistics by plotting the distribution
+of unfolded spacing and gap ratio as discussed in Appendix~\ref{app:quantum_chaos}.
+The three representative Kerr strengths are chosen for $W=50$ kHz. In both distribution, as $k$
+increases, the distribution deviates from the Poissonian form and approaches the GOE statistics, 
+indicating the onset of level repulsion and quantum chaos. The mean gap ratio for the 
+integrable point $K=0$, the intermediate point $K=-20$ kHz, the maximal $K=-50$ kHz, give
+\begin{align*}
+    \langle r\rangle &= 0.3899,\quad 0.4686,\quad 0.5184,
+\end{align*}
+respectively. 
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/gap_ratio_map.pdf}
+    \caption{Mean adjacent-gap ratio. (a) The coarse $(K,W)$ grid, averaged over
+    the matched 48 disorder patterns. Gray marks the unresolved clean-system
+    sectors. (b) The refined $K=-50$ kHz cut for 48 patterns and the enlarged
+    128-pattern ensemble at the original disorder values. Error bars are one
+    standard error over spectra. Horizontal lines give the GOE and Poisson means.}
+    \label{fig:gap-map}
+\end{figure}
+
+To plot the counterpart of the classical `chaos phase diagram', we conduct the full parameter 
+scan for mean gap rattio in Fig.~\ref{fig:gap-map}. At $K=-50$ kHz, the mean gap ratio 
+peaks occurs at $W=50$ kHz and then decreases at thte larger $W$, which is analogous to the
+case of classical chaos. Furthermore, increasing the ensemble from 48 to 128 patterns 
+reproduces the broad tendency at the original disorder values, suggestting that the observed 
+trend is not an artifact of the limited ensemble size.
+The $W=0$ values are omitted because the clean system has additional symmetries
+and degenerate sectors which are not separated in this level-statistics plot.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/chaos_comparison.pdf}
+    \caption{Classical and quantum diagnostics along the same $K=-50$ kHz cut.
+    (a) Mean finite-time Lyapunov exponent at $T=4$ ms.
+    (b) Mean adjacent-gap ratio. Both use the same
+    48 disorder realizations. Their largest sampled values occur at different
+    disorder strengths.}
+    \label{fig:chaos-comparison}
+\end{figure}
+
+Although the behavior of the mean gap ratio resembles that of Lyapunov exponent,
+the classical and quantum maxima occur at different disorder strengths, as indicated in 
+Fig.~\ref{fig:chaos-comparison}. For example, changing $W$ from 50 to 90 kHz increases 
+the mean classical rate from $8.31$ to $12.53\ \mathrm{ms}^{-1}$, while the mean gap 
+ratio decreases from $0.5184$ to $0.4521$ in that interval.
+
+However, the different location of maxima do not contradict the BGS conjecture, as 
+the BGS conjecture applies to the ``fully chaotic'' regime\cite{bohigas1984,dalessio2016}.
+Thus this indicates that there could be a non-chaotic island in the phase space, which 
+prevents gap ratio from reaching the GOE value. Also, as argued in 
+Ref.~\cite{karve2025adiabatic}, the Lyapunov exponent measures the deviation of chaotic
+trajectories whereas the gap ratio probes the mixing and repulsion of eigenstates.
+
 \subsection{Investigation of ETH}
-placeholder3
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/eth_deviation_map.pdf}
+    \caption{Direct eigenstate comparison with the microcanonical occupation.
+    (a) Mean normalized deviation $\Delta n_{\mathrm{ETH}}$ over 48 disorder
+    realizations. (b) The refined $K=-50$ kHz cut, with standard errors over
+    realizations. The microcanonical energy half-width is fixed at 60 kHz.}
+    \label{fig:eth-map}
+\end{figure}
+
+We next compare the central-mode occupation in individual eigenstates with its
+local microcanonical value. Fig.~\ref{fig:eth-map} shows the mean absolute deviation
+$\Delta n_{\mathrm{ETH}}$ defined in Methods, with occupations divided by $N$. The region
+of small deviation again resembles the behavior of forming ``chaotic island,'' although 
+the exact location of minima is again slightly different from the Lyapunov exponent and 
+gap ratio.
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/eth_eigenstates.pdf}
+    \caption{Normalized eigenstate occupations and their local microcanonical
+    values for disorder pattern 0. From left to right, $K=0,-20,-50$ kHz at
+    $W=50$ kHz. Colored points show $n_{aa}/N$ in the bulk window, and the
+    black curve shows $n_{\mathrm{mc}}(E_a)/N$ with a 60 kHz half-width.}
+    \label{fig:eth-eigenstates}
+\end{figure}
 
 
+Furthermore, to directly investigate the ETH ansatz (see Appendix~\ref{app:quantum_chaos}),
+the $n_m$ for each eigenstate is compared with the microcanonical value in 
+Fig.~\ref{fig:eth-eigenstates}. Notably, the fluctuation around microcanonical value decreases
+as the $K$ increases the, although it remains visible. Along with Fig.~\ref{fig:eth-map},
+it can be argued that smallest fluctuation is observed at the region with more GOE-like level 
+statistics, while increasing the classical rate from $W=50$ to 90 kHz does not improve
+the ETH deviation. Although these is plausibly indicate a connection between ETH and BGS
+conjecture, it should be noted that the numerical analysis done here is a finite-system 
+observation for $n_m$ at the stated energy resolution, rather than a demonstration that all 
+observables satisfy ETH in a large-system limit~\cite{dalessio2016,kim2014testing}.
 
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/occupation_time_trace.pdf}
+    \caption{Central-mode occupation after preparing $|2,1,0,0,0\rangle$.
+    The same disorder pattern 0 is used at $K=0,-20,-50$ kHz and $W=50$ kHz.
+    Black solid lines are the infinite-time averages; gray dashed lines are
+    microcanonical averages centered at the initial mean energy, with half-width
+    20 kHz. The time interval is 1 ms, and occupations are in photons.}
+    \label{fig:occupation}
+\end{figure}
+
+Finally, to connect this comparison with the time evolution, the time evolution of $n_m$ with
+the Fock state $|2,1,0,0,0\rangle$ are invesigated in Fig.~\ref{fig:occupation}. Here,
+The horizontal infinite-time average is calculated from the spectrum.
+As obserbed in Fig.~\ref{fig:eth-eigenstates}, although oscillations remain in all three cases 
+during the displayed 1 ms interval, the finite-Kerr traces have smaller fluctuations
+than the integrable example.
+
+
+Although the fluctuation reduces as the $K$ increases, the microcanonical average and
+the infinite-time average does not become identical. This is because the long-time value 
+weights the eigenstates by the initial overlaps, whereas the microcanonical value weights the 
+selected levels equally. 
+
+\subsection{Adiabatic Gauge Potential}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.58\linewidth]{figures/agp_rms_maps.pdf}
+    \caption{RMS regularized AGP norm for $\mu=5.915$ kHz. The mean squared
+    norm is taken over the five physical perturbation operators and 48 disorder
+    realizations before taking the square root. The white dashed line marks
+    $K=-50$ kHz. The norm is reported in $\mathrm{kHz}^{-1}$.}
+    \label{fig:agp-map}
+\end{figure}
+
+Finally, we examine the regularized RMS AGP norm with $\mu=5.915$ kHz as a possible 
+complementary measure of quantum chaos in Fig.~\ref{fig:agp-map}. Again, the AGP maximum 
+differs from the maxima of the other diagnostics, and strong line of maxima forms near the
+integrable axis $W=0$. Specifically, along $K=-50$ kHz, its largest sampled value occurs at 
+$W=10$ kHz, where the RMS norm is $0.0299$ $\mathrm{kHz}^{-1}$. It decreases to $0.0254$
+$\mathrm{kHz}^{-1}$ at $W=50$ kHz and $0.0206$ $\mathrm{kHz}^{-1}$ at $W=90$ kHz, while 
+Lyapunov exponent is increasing. Thus, the largest regularized 
+eigenstate response in this calculation occurs before the largest classical instability. 
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/agp_lyapunov_cut.pdf}
+    \caption{RMS AGP norm, mean gap ratio and mean classical Lyapunov exponent
+    along the same $K=-50$ kHz cut. (a) AGP norm with $\mu=5.915$ kHz and the
+    five physical probes. (b) Mean adjacent-gap ratio. (c) The $T=4$ ms classical
+    estimate. All three use the same 48 disorder patterns. Error bars in (b)
+    and (c) are standard errors over disorder patterns. The clean-point gap
+    ratio is omitted because its degenerate sectors are unresolved. Each panel
+    retains its own units.}
+    \label{fig:agp-classical}
+\end{figure}
+
+The dependence of the three diagonstics are compared as a function of $W$ at $K=-50$ kHz in 
+Fig.~\ref{fig:agp-classical}. Although the qualitative behavior is similar in that all three 
+maximizes with certain disorder strength, the precise magnitude of their maxima differ 
+significantly. This difference follows from what the three quantities measure. The classical
+exponent measures stretching of nearby trajectories. On the contrary, gap ratio measures 
+how much nearby eigenstates mix and form level repulsion. Conversly, the AGP norm weights
+quantum matrix elements and energy differences through the chosen regularizer.
+
+In particular, its weight vanishes at exact degeneracy and is largest for energy differences 
+near $\mu$. Lifting the degeneracies near integrable line can therefore enhance the regularized
+response at small disorder, without requiring the classical stretching rate to be maximal there.
+The AGP norm also depends on the chosen perturbation operators and regularizer, as discussed in
+Ref.~\cite{pandey2020,kim2024}. At the fixed sector and regularizer used here, its RMS
+norm provides an additional comparison of eigenstate sensitivity; its maximum
+does not give the same ordering as the mean Lyapunov exponent or gap ratio.
+
+
+\FloatBarrier
 \section{Conclusion}
+In this paper, we investigated classical and quantum chaos of a bosonic impurity coupled to 
+four leaf modes by varying Kerr and disorder strength. The classical calculation shows a broad
+region of positive finite-time Lyapunov exponents when both Kerr and disorder are present.
+In the corresponding $N=3$ quantum sector, moderate disorder produces level repulsion and a 
+mean gap ratio close to the GOE value. However, the largest classical rate and the largest 
+mean gap ratio occur at different disorder strengths. We suggested that this difference does 
+not contradict the BGS conjecture, since the two quantities measure different properties and
+the present calculation does not establish a semiclassical limit.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+The direct eigenstate comparison shows smaller occupation deviations in a broad 
+moderate-disorder region, followed by larger deviations at stronger disorder. For the 
+representative Fock preparation, the infinite-time and microcanonical occupations become closer
+as the mean gap ratio increases, but a difference remains for its broad energy distribution. 
+The RMS AGP norm has its largest response at still weaker disorder for the chosen regularizer.
+These results indicate that classical instability, level repulsion, eigenstate thermalization
+and parameter sensitivity are related diagnostics, but they do not give a single ordering of 
+this finite system. Increasing the photon number and following the observation time and 
+energy window dependence would be needed to examine how these comparisons approach their 
+limiting behavior.
 
 
 %---------------------------------------------------------------------------------------
