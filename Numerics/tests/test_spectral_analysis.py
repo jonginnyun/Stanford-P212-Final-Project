@@ -6,6 +6,8 @@ from Numerics.classical_dynamics import individual_quadratic_matrix
 from Numerics.disorder import make_disorder_patterns
 from Numerics.eigenstate_thermalization import (
     compare_eigenstate_and_microcanonical_occupations,
+    group_degenerate_energy_levels,
+    microcanonical_occupation,
 )
 from Numerics.energy_basis import operator_in_energy_basis
 from Numerics.hamiltonian import central_boson_hamiltonian
@@ -158,3 +160,29 @@ def test_eth_occupations_are_invariant_to_rotation_within_exact_degeneracy():
         result["eigenstate_occupation_fractions"], [0, 2 / 3, 1 / 3, 1], atol=1e-12,
     )
     np.testing.assert_allclose(result["microcanonical_occupation_fractions"], [0.5] * 4)
+
+
+def test_microcanonical_reference_includes_boundaries_and_complete_degenerate_groups():
+    energies = np.array([0.0, 1.0, 1.0 + 5e-10, 3.0])
+    occupations = np.array([0.0, 1.0, 3.0, 2.0])
+    groups = group_degenerate_energy_levels(energies, degeneracy_tolerance=1e-9)
+
+    average, count = microcanonical_occupation(
+        energies, occupations, groups, center_energy=0.0,
+        energy_half_width=1.0, degeneracy_tolerance=1e-10,
+    )
+
+    assert count == 3
+    np.testing.assert_allclose(average, 4 / 3)
+
+
+def test_microcanonical_reference_can_be_centered_between_eigenenergies():
+    average, count = microcanonical_occupation(
+        energies=np.array([0.0, 1.0, 2.0, 4.0]),
+        occupations=np.array([0.0, 1.0, 3.0, 0.0]),
+        energy_groups=[[0], [1], [2], [3]], center_energy=1.5,
+        energy_half_width=0.5, degeneracy_tolerance=0.0,
+    )
+
+    assert count == 2
+    np.testing.assert_allclose(average, 2.0)

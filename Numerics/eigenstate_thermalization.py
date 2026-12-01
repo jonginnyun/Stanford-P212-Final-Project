@@ -58,6 +58,34 @@ def eigenstate_occupations(eigenvectors,
     return occupations
 
 
+def microcanonical_occupation(energies,
+                              occupations,
+                              energy_groups,
+                              center_energy,
+                              energy_half_width,
+                              degeneracy_tolerance):
+    """Returns the equal-weight occupation and level count in an energy interval.
+
+    The shell is abs(E - center_energy) <= energy_half_width, including the
+    boundary tolerance and complete degenerate groups. Occupations retain
+    their input units; this function does not divide them by photon number.
+    """
+    energies = np.asarray(energies)
+    occupations = np.asarray(occupations)
+    if energy_half_width < 0:
+        raise ValueError("The microcanonical energy half-width must be nonnegative.")
+    distances = np.abs(energies - center_energy)
+    selected_levels = distances <= energy_half_width + degeneracy_tolerance
+    for energy_group in energy_groups:
+        if np.any(selected_levels[energy_group]):
+            selected_levels[energy_group] = True
+
+    level_count = np.count_nonzero(selected_levels)
+    if level_count == 0:
+        raise ValueError("The microcanonical interval contains no energy levels. Increase its half-width.")
+    return float(np.mean(occupations[selected_levels])), int(level_count)
+
+
 def compare_eigenstate_and_microcanonical_occupations(energies,
                                                       eigenvectors,
                                                       number_operator,
@@ -94,20 +122,16 @@ def compare_eigenstate_and_microcanonical_occupations(energies,
     shell_level_counts = np.empty(len(target_indices), dtype=int)
 
     for target_position, level_index in enumerate(target_indices):
-        distances = np.abs(energies - energies[level_index])
-        selected_levels = distances <= energy_half_width + degeneracy_tolerance
-
-        for energy_group in energy_groups:
-            if np.any(selected_levels[energy_group]):
-                selected_levels[energy_group] = True
-
-        level_count = np.count_nonzero(selected_levels)
+        microcanonical_value, level_count = microcanonical_occupation(
+            energies, occupations, energy_groups, energies[level_index],
+            energy_half_width, degeneracy_tolerance,
+        )
         if level_count < 2:
             raise ValueError(
                 f"The shell at level {level_index} contains only {level_count} level. "
                 "Choose an energy half-width that includes multiple eigenstates."
             )
-        microcanonical_occupations[target_position] = np.mean(occupations[selected_levels])
+        microcanonical_occupations[target_position] = microcanonical_value
         shell_level_counts[target_position] = level_count
 
     occupation_fractions = occupations[target_indices] / photon_number
