@@ -52,8 +52,11 @@ comprises a single bosonic impurity mode coupled to a multiple leaf bosonic mode
 To investigate the classical chaos, the maximal Lyapunov exponent of the classical 
 counterpart of the Hamiltonian is calculated. Then the level statistics of the corresponding
 quantized Hamiltonian is calculated to investigate the quantum chaos. To compare the 
-classical and quantum chaos, the average gap ratio is compared with the average Lyapunov 
-exponent.
+classical and quantum chaos, the mean gap ratio is compared with the Lyapunov 
+exponent. Furthermore, we also plot the difference between the diagonal element and the 
+microcanonical value to measure how the eigenstates deviate from the ETH ansats for a 
+photon number operator, and comapre the tendency of deviation with the mean gap ratio
+distribution. 
 
 
 
@@ -215,24 +218,61 @@ those numbers are subtraced to ensure $\sum_i \xi_i = 0$. Finally, the vector $\
 (RMS) normalized such that $\sum_i\xi_i^2/n_s=1$ and then multiplied by disorder strenght $W$ as
 $\delta_i=W\xi_i$, so the disorder strength is the root-mean-square detuning of the four leaves.
 
-At fixed $\xi$, $K$, and $W$, we order all 35 energies and discard the seven levels at each 
-edge, leaving 21 bulk levels. The ramining consecutive energies give 20 spacings and 19 
-adjacent-gap ratios as follows.
+At fixed $\xi$, $K$, and $W$, we order all 35 energies and keep the central $60\%$ by discarding
+the seven levels at each edge, leaving 21 bulk levels. This central $60\%$ is termed 
+``bulk window'' below. The ramining consecutive energies give 20 spacings and 19 adjacent-gap 
+ratios as follows.
 \begin{equation}
  d_n=\varepsilon_{n+1}-\varepsilon_n,\qquad
  r_n=\frac{\min(d_n,d_{n+1})}{\max(d_n,d_{n+1})}.
  \label{eq:gap-ratio}
 \end{equation}
 
+\subsection{Numerical Verification of ETH}
 
-\newpage
+For ETH calculation, we choose the photon number of the central mode $n_m=m^\dagger m$
+as the observable. The matrix elements of the observable are calculated in the energy-eigenbasis
+as follows.
+\begin{align*}
+    H|E_a\rangle &= E_a|E_a\rangle,\\
+    n_{ab} &= \langle E_a|n_m|E_b\rangle.
+\end{align*}
+As discussed in Appendix~\ref{app:quantum_chaos}, ETH hypothesizes that $n_{aa}$ is close to the
+microcanonical value at $E_a$ \cite{dalessio2016}. To numerically investigate this hypothesis,
+the comparison between individual eigenstate values and local microcanonical averages is 
+conducted based on Eqs.~(3) and (4) of Ref.~\cite{nakerst2021eigenstate}. 
+
+Specifically, for an energy half-width $\Delta E$, the microcanonical average is defined in the 
+same fixed photon-number sector as follows.
+\begin{align*}
+    \Gamma_a(\Delta E) &= \{b:|E_b-E_a|\leq\Delta E\},\\
+    n_\mathrm{mc}(E_a;\Delta E) &= \frac{1}{|\Gamma_a(\Delta E)|}\sum_{b\in\Gamma_a(\Delta E)}
+    n_{bb}
+\end{align*}
+Using this definition, the diagonal term is compared by ploting $n_{aa}/N$ and 
+$n_\mathrm{mc}(E_a;\Delta E)/N$ against the same energy $E_a$ to examine their difference 
+for each eigenstate. Note that we divided $n_{aa}$ and $n_\mathrm{mc}$ by total photon number 
+$N$. This is chosen to compare the  the Also, as in the level statitics investigation, we will
+use the eigenstates in the same bulk window (central $60\%$ of the spectrum) to quantify the 
+difference between $n_aa$ and $n_{mc}$ by calculating
+\begin{align*}
+    \Delta n_\mathrm{ETH} = \frac{1}{N_\mathrm{bulk}}\sum_{a\text{ in bulk}} 
+    \left|\frac{n_{aa}-n_\mathrm{mc}(E_a;\Delta E)}{N}\right|
+\end{align*}
+, where $N_\mathrm{bulk}$ is the number of eigenstates in this bulk window \cite{kim2014testing}.
+The occupation is divided by $N$ to compare different photon sectors.
+
 \section{Results and Discussion}
+\subsection{Lyapunov Exponent and Classical Chaos}
+placeholder1
+\subsection{Comparison of Classical and Quantum Chaos}
+placeholder2
+\subsection{Investigation of ETH}
+placeholder3
 
 
 
-
-
-
+\section{Conclusion}
 
 
 

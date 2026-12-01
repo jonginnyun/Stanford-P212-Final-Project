@@ -42,6 +42,17 @@ Ch~Skokos.
 \newblock In {\em Dynamics of small solar system bodies and exoplanets}, pages
   63--135. Springer, 2009.
 
+\bibitem{nakerst2021eigenstate}
+Goran Nakerst and Masudul Haque.
+\newblock Eigenstate thermalization scaling in approaching the classical limit.
+\newblock {\em Physical Review E}, 103(4):042109, 2021.
+
+\bibitem{kim2014testing}
+Hyungwon Kim, Tatsuhiko~N Ikeda, and David~A Huse.
+\newblock Testing whether all eigenstates obey the eigenstate thermalization
+  hypothesis.
+\newblock {\em Physical Review E}, 90(5):052105, 2014.
+
 \bibitem{banks1992devaney}
 John Banks, Jeffrey Brooks, Grant Cairns, Gary Davis, and Peter Stacey.
 \newblock On devaney's definition of chaos.
