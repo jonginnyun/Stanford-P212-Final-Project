@@ -5,7 +5,7 @@
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\textfraction}{0.05}
 \renewcommand{\floatpagefraction}{0.8}
-% ----------------For theorem and claims
+% ----------------For theorem and claims 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{claim}{Claim}
@@ -27,7 +27,7 @@
 \maketitle
 
 \begin{abstract}
-% Write the abstract here.
+Placeholder
 \end{abstract}
 
 \tableofcontents
@@ -106,20 +106,12 @@ number sector for a gap ratio calculation as discussed in Appendix~\ref{app:quan
 
 The classical counterpart of the Hamiltonian in Eq.~\eqref{eq:quantum-hamiltonian} follows by
 replacing the operators in this normal-ordered Hamiltonian by complex amplitudes 
-(see Appendix~\ref{app:classical_hamiltonian} for details). 
-For $z_j=(q_j+ip_j)/\sqrt{2}=\sqrt{I_j}\exp(-i\theta_j)$,
-the symbol of $m^{\dagger 2}m^2$ is $|z_m|^4=I_m^2$. In the action and
-angle variables of the modes, the Hamiltonian becomes 
-\begin{align*}
-    H_\mathrm{classial}(q, p) = \frac{K}{2}I_m^2 
-    + \sum_i\delta_iI_i
-    +\sum_i 2g_i\sqrt{I_m I_i}\cos{(\theta_m - \theta_i)}
-\end{align*}
-. As discussed in Appendix~\ref{app:classical_hamiltonian},
+(see Eq.~\eqref{eq:classical-hamiltonian} in Appendix~\ref{app:classical_action_angle}).
+The total action
 $I_{\rm tot}=I_m+\sum_i I_{s_i}$ is conserved, which is the classical counterpart of the
 conservation of total photon number $\hat N=m^\dagger m+\sum_i s_i^\dagger s_i$ discussed above.
 Throughout the paper, we use $I_{\rm tot}=N=3$, which gives $\binom{7}{4}=35$ Fock states for
-a quantum Hamiltonian. See Appendix~\ref{app:classical_hamiltonian} for more detail.
+a quantum Hamiltonian.
 
 One of the interesting features is that the integrability of the Hamiltonian can be tuned by
 the Kerr strength $K$ of the central mode. At $K=0$ and $\delta_i \neq 0$, the Hamiltonian is quadratic,
@@ -136,66 +128,9 @@ $\delta_i$ is investigated.
 
 \subsection{Calculation of Lyapunov Exponent}
 For the Lyapunov calculation, we follow the procedure of
-Refs.~\cite{benettin1980lyapunov,yoshida1990,skokos2009lyapunov} by choosing
-a normalized random complex vector $|\vec v(0)| = 1$ with $\epsilon$ to produce a perturbation
-to the initial condition as $\vec z_\epsilon(t)\equiv\vec z(0)+\epsilon\vec v(0)$. Then the 
-time evolution of $\vec{z_\epsilon}(t)\approx \vec z(t)+\epsilon\vec v(t)$ is calculated up
-to first order in $\epsilon$. This is because we are interested in the following relation.
-\begin{align*}
-    \lambda &= \lim_{T\rightarrow\infty}\log\left(\frac{1}{T}\lim_{\epsilon\rightarrow 0}
-    \frac{|\vec{z_\epsilon}(T) - \vec z(T)|}{\epsilon}\right)\\
-    &=\lim_{T\rightarrow\infty}\log\left(\frac{1}{T}\lim_{\epsilon\rightarrow 0}
-    |\vec v(T)|\right)
-\end{align*}
-. In this regard, when choosing a normal vector such that $\vec{z_\epsilon}$ is still within 
-a fixed action sector, the following relation is used.
-\begin{equation*}
-\vec v^\dagger \cdot \vec z = 0
-\end{equation*}
-This is because as
-$I(\vec z+\epsilon \vec v) \approx |\vec{z}|^2 + 2|\vec v^\dagger \cdot \vec z| = I_{init}$,
-the above relation guarantees that the perturbed initial condition is also within the specified
-action sector to first order in $\epsilon$.
-
-The calculation is conducted in two steps, as discussed in 
-Appendix~\ref{app:classical_hamiltonian}. Specifically, 
-
-\begin{align*}
-    \mathbf z_\epsilon(t) = \mathbf z(t)+\epsilon\mathbf v(t)+O(\epsilon^2).
-\end{align*}
-
-We calculate $\mathbf v(t)$ by differentiating the same steps used for $\mathbf z(t)$. However,
-instead of directly applying the Euler method, the numerical integration is done by 
-exponentiating the finite-difference update to preserve the action. To be specific, from
-Equation~\eqref{eq:numerical-euler-eom}, 
-\begin{align*}
-\begin{pmatrix}
-    z_m(t+\Delta t)\\
-    \vec{z_i}(t+\Delta t)
-\end{pmatrix}
-\approx& 
-\left(\mathbb{I}-i\Delta t H_\mathrm{kerr}-i\Delta t H_\mathrm{free}\right)\begin{pmatrix}
-    z_m\\
-    \vec{z_i}
-\end{pmatrix}\\
-\approx& \exp\left(-i(H_\mathrm{free}+H_\mathrm{kerr})\Delta t\right)\begin{pmatrix}
-    z_m\\
-    \vec{z_i}
-\end{pmatrix}
-\end{align*}
-. And as $H_{kerr}$ is a function of $z_m$, we separate the evolution following
-Ref.~\cite{yoshida1990} by applying $H_{kerr}$ for $dt/2$, $H_{free}$ for $dt$, and Kerr again
-for $dt/2$. 
-Specifically, the above sequence is applied three times with durations
-\begin{align*}
-    dt=a\Delta t,\qquad b\Delta t,\qquad a\Delta t,
-\end{align*}
-where the values are from Ref.~\cite{yoshida1990} as follows.
-\begin{align*}
-    a=\frac{1}{2-2^{1/3}},
-    \qquad
-    b=1-2a.
-\end{align*}
+Refs.~\cite{benettin1980lyapunov,yoshida1990,skokos2009lyapunov}.
+We calculate the perturbation $\mathbf v(t)$ by differentiating the same steps used for the trajectory
+$\mathbf z(t)$, as discussed in Appendix~\ref{app:classical_dynamics}.
 
 In addition, to control the growth of the perturbation, the length of
 $\vec{v}$ is periodically normalized at intervals of $\Delta t_R$ following Ref.~\cite{benettin1980lyapunov}.
@@ -272,13 +207,13 @@ difference between $n_aa$ and $n_{mc}$ by calculating
 , where $N_\mathrm{bulk}$ is the number of eigenstates in this bulk window \cite{kim2014testing}.
 The occupation is divided by $N$ to compare different photon sectors.
 
-\subsection{Calculation of Adiabatic Gauge Potential}
+\subsection{Calculation of Adiabatic Gauge Potential}\label{subsec:agp-method}
 
 As a complementary perspective to the level statistics, we study how much the energy 
 eigenstates change under a small change of Kerr and disorder by measuring the fidelity 
 susceptibility, or the norm of the regularized adiabatic gauge potential (AGP) of
 Ref.~\cite{pandey2020,kim2024}, which has recently been suggested as an alternative measure of
-quantum chaos (see Appendix~\ref{app:agp} for details) 
+quantum chaos (see Appendix~\ref{app:regularized_agp} for details)
 \cite{pandey2020, kim2024, karve2025adiabatic}.
 
 Specifically, at fixed $\vec{\xi}$, we use the five perturbation operators for changing
@@ -287,20 +222,12 @@ Kerr $K$ and the four leaf detunings $\delta_i$,
     O_0 &= \frac{\partial H}{\partial K}= \frac{n_m(n_m-1)}{2},\\
     O_i &= \frac{\partial H}{\partial\delta_i} = s_i^\dagger s_i,\qquad i=1,\ldots,4
 \end{align*}
-. For each disorder realization $r$, the squared regularized AGP norm for each operator is 
-calculated as follows.
-\begin{align*}
-    G_j^{(r)}(\mu)
-    &= \frac{1}{D}\sum_n\sum_{a\neq n}
-    \frac{(\Delta_{an}^{(r)})^2}
-    {((\Delta_{an}^{(r)})^2+\mu^2)^2}
-    |\langle a^{(r)}|O_j|n^{(r)}\rangle|^2,
-\end{align*}
-where $\Delta_{an}^{(r)}=E_a^{(r)}-E_n^{(r)}$. The calculation is done
+. The calculation is done
 in the $N=3$ photon sector with $\mu=5.915$ and $30$ kHz. The former follows the prescription of
 Ref.~\cite{pandey2020}, and the latter follows from the experimental limitation imposed by the coherence
-of the device in Ref.~\cite{li2026cascaded}. Also, the AGP norm is averaged over the disorder
-ensemble, which is sampled following the same procedure as in the level statistics analysis.
+of the device in Ref.~\cite{li2026cascaded}. The mean squared norm is taken over the five physical
+perturbation operators and 48 disorder realizations before taking the square root. The disorder
+ensemble is sampled following the same procedure as in the level statistics analysis.
 
 \section{Results and Discussion}
 \subsection{Lyapunov Exponent and Classical Chaos}
@@ -949,7 +876,7 @@ hypothesis would be in a
 \newpage
 \section{Classical Hamiltonian of Bosonic Single-impurity Anderson Model}
 \label{app:classical_hamiltonian}
-\subsection{Classical Hamiltonian and Action-angle Variable}
+\subsection{Classical Hamiltonian and Action-angle Variable}\label{app:classical_action_angle}
 The classical counterpart of Eq.~\eqref{eq:quantum-hamiltonian} is obtained by identifying 
 the quadratures as canonical position and momentum. For an annihilation operator $a_j$, 
 the corresponding complex amplitude is $\alpha_j=(q_j+ip_j)/\sqrt{2}$. At the operator level
@@ -998,7 +925,7 @@ the reduced system wherever the angles are defined. The four relative phases con
 under the Hamiltonian.
 
 
-\subsection{Numerical Calculation of Classical Dynamics}
+\subsection{Numerical Calculation of Classical Dynamics}\label{app:classical_dynamics}
 To calculate the classical trajectory, we use the complex amplitude $z_j=\sqrt{I_j}\exp(-i\theta_j)$.
 Specifically, as 
 \begin{align*}
@@ -1086,6 +1013,67 @@ K|z_m|^2 & 0\\
 \end{pmatrix}
 \end{equation*}
 
+For the Lyapunov calculation, we follow the procedure of
+Refs.~\cite{benettin1980lyapunov,yoshida1990,skokos2009lyapunov} by choosing
+a normalized random complex vector $|\vec v(0)| = 1$ with $\epsilon$ to produce a perturbation
+to the initial condition as $\vec z_\epsilon(t)\equiv\vec z(0)+\epsilon\vec v(0)$. Then the
+time evolution of $\vec{z_\epsilon}(t)\approx \vec z(t)+\epsilon\vec v(t)$ is calculated up
+to first order in $\epsilon$. This is because we are interested in the following relation.
+\begin{align*}
+    \lambda &= \lim_{T\rightarrow\infty}\log\left(\frac{1}{T}\lim_{\epsilon\rightarrow 0}
+    \frac{|\vec{z_\epsilon}(T) - \vec z(T)|}{\epsilon}\right)\\
+    &=\lim_{T\rightarrow\infty}\log\left(\frac{1}{T}\lim_{\epsilon\rightarrow 0}
+    |\vec v(T)|\right)
+\end{align*}
+. In this regard, when choosing a normal vector such that $\vec{z_\epsilon}$ is still within
+a fixed action sector, the following relation is used.
+\begin{equation*}
+\vec v^\dagger \cdot \vec z = 0
+\end{equation*}
+This is because as
+$I(\vec z+\epsilon \vec v) \approx |\vec{z}|^2 + 2|\vec v^\dagger \cdot \vec z| = I_{init}$,
+the above relation guarantees that the perturbed initial condition is also within the specified
+action sector to first order in $\epsilon$.
+
+The calculation is conducted in two steps. Specifically,
+
+\begin{align*}
+    \mathbf z_\epsilon(t) = \mathbf z(t)+\epsilon\mathbf v(t)+O(\epsilon^2).
+\end{align*}
+
+We calculate $\mathbf v(t)$ by differentiating the same steps used for $\mathbf z(t)$. However,
+instead of directly applying the Euler method, the numerical integration is done by
+exponentiating the finite-difference update to preserve the action. To be specific, from
+Equation~\eqref{eq:numerical-euler-eom},
+\begin{align*}
+\begin{pmatrix}
+    z_m(t+\Delta t)\\
+    \vec{z_i}(t+\Delta t)
+\end{pmatrix}
+\approx&
+\left(\mathbb{I}-i\Delta t H_\mathrm{kerr}-i\Delta t H_\mathrm{free}\right)\begin{pmatrix}
+    z_m\\
+    \vec{z_i}
+\end{pmatrix}\\
+\approx& \exp\left(-i(H_\mathrm{free}+H_\mathrm{kerr})\Delta t\right)\begin{pmatrix}
+    z_m\\
+    \vec{z_i}
+\end{pmatrix}
+\end{align*}
+. And as $H_{kerr}$ is a function of $z_m$, we separate the evolution following
+Ref.~\cite{yoshida1990} by applying $H_{kerr}$ for $dt/2$, $H_{free}$ for $dt$, and Kerr again
+for $dt/2$.
+Specifically, the above sequence is applied three times with durations
+\begin{align*}
+    dt=a\Delta t,\qquad b\Delta t,\qquad a\Delta t,
+\end{align*}
+where the values are from Ref.~\cite{yoshida1990} as follows.
+\begin{align*}
+    a=\frac{1}{2-2^{1/3}},
+    \qquad
+    b=1-2a.
+\end{align*}
+
 \newpage
 \section{Quantum Geometric Tensor and Adiabatic Gauge Potential}\label{app:agp}
 
@@ -1121,7 +1109,7 @@ a given displacement in the parameter space is
     &\approx \sum_{ij}d\lambda_i d\lambda_j\operatorname{Re} Q_{ij}.
 \end{align*}
 
-\subsection{Regularized AGP and the Metric}
+\subsection{Regularized AGP and the Metric}\label{app:regularized_agp}
 
 For a specific eigenstate branch $|n\rangle$, the AGP $A_j$ is defined through
 $i|d_j n\rangle=A_j|n\rangle$. Inserting the sum over other eigenstates into the
@@ -1156,6 +1144,17 @@ tensor constructed using this regularized AGP, as in Ref.~\cite{kim2024}.
 \end{align*}
 The diagonal element is the squared AGP norm for each parameter direction. For a
 unit direction $\vec u$, the squared norm is $\sum_{ij}u_iG_{ij}u_j$.
+
+For each disorder realization $r$, the squared regularized AGP norm for each operator in
+Section~\ref{subsec:agp-method} is calculated as follows.
+\begin{align*}
+    G_j^{(r)}(\mu)
+    &= \frac{1}{D}\sum_n\sum_{a\neq n}
+    \frac{(\Delta_{an}^{(r)})^2}
+    {((\Delta_{an}^{(r)})^2+\mu^2)^2}
+    |\langle a^{(r)}|O_j|n^{(r)}\rangle|^2,
+\end{align*}
+where $\Delta_{an}^{(r)}=E_a^{(r)}-E_n^{(r)}$.
 
 
 %---------------------------------------------------------------------------------------
