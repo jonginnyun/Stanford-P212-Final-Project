@@ -1,4 +1,5 @@
 import numpy as np
+from scipy.stats import norm
 
 if __package__:
     from .hamiltonian import central_boson_hamiltonian
@@ -96,3 +97,49 @@ def select_comparison_kerr_indices(kerr_values_khz,
     intermediate_index = int(np.argmin(distances_from_target))
     selected_indices = [integrable_index, intermediate_index, maximum_gap_index]
     return selected_indices, float(intermediate_target)
+
+
+def unfolded_spacings_from_ensemble(energy_spectra_khz,
+                                    edge_fraction,
+                                    bandwidth_in_spacings):
+    """Unfold bulk spacings using the other disorder realizations as reference.
+
+    Each row of energy_spectra_khz contains one sorted, complete spectrum.
+    A Gaussian-smoothed level count is constructed from all levels of the
+    other rows. Its bandwidth is bandwidth_in_spacings times their mean bulk
+    spacing. The returned array has one row per pattern and one column per
+    bulk spacing, normalized to unit mean across the complete ensemble.
+    """
+    energy_spectra_khz = np.asarray(energy_spectra_khz, dtype=float)
+    if energy_spectra_khz.ndim != 2 or len(energy_spectra_khz) < 2:
+        raise ValueError("Unfolding requires at least two complete spectra.")
+    if not np.isfinite(bandwidth_in_spacings) or bandwidth_in_spacings <= 0:
+        raise ValueError("The unfolding bandwidth must be finite and positive.")
+    if not np.all(np.isfinite(energy_spectra_khz)):
+        raise ValueError("Energy spectra must contain finite values.")
+    if np.any(np.diff(energy_spectra_khz, axis=1) < 0):
+        raise ValueError("Each energy spectrum must be sorted.")
+
+    number_of_patterns, dimension = energy_spectra_khz.shape
+    central_energies = energy_spectra_khz[:, bulk_slice(dimension, edge_fraction)]
+    if central_energies.shape[1] < 3:
+        raise ValueError("Keep at least three energy levels in the bulk window.")
+    raw_spacings = np.diff(central_energies, axis=1)
+    unfolded_spacings = np.zeros_like(raw_spacings)
+
+    for pattern_index, energies in enumerate(central_energies):
+        other_patterns = np.arange(number_of_patterns) != pattern_index
+        reference_spectra = energy_spectra_khz[other_patterns]
+        bandwidth_khz = bandwidth_in_spacings * np.mean(raw_spacings[other_patterns])
+        if not np.isfinite(bandwidth_khz) or bandwidth_khz <= 0:
+            raise ValueError("Reference spectra need a positive mean bulk spacing.")
+        reference_levels = reference_spectra.flatten()
+        energy_offsets = energies[:, None] - reference_levels
+        smooth_counts = np.sum(norm.cdf(energy_offsets / bandwidth_khz), axis=1)
+        smooth_counts /= len(reference_spectra)
+        unfolded_spacings[pattern_index] = np.diff(smooth_counts)
+
+    mean_unfolded_spacing = np.mean(unfolded_spacings)
+    if not np.isfinite(mean_unfolded_spacing) or mean_unfolded_spacing <= 0:
+        raise ValueError("The unfolded ensemble must have a positive mean spacing.")
+    return unfolded_spacings / mean_unfolded_spacing
