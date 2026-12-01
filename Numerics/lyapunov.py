@@ -1,3 +1,4 @@
+from functools import lru_cache
 from math import ceil
 
 import numpy as np
@@ -38,7 +39,7 @@ def nonlinear_kick(state,
     hub = state[0]
     hub_tangent = tangent[0]
     hub_occupation = np.abs(hub) ** 2
-    occupation_change = 2 * (hub.conj() * hub_tangent).real
+    occupation_change = 2 * (np.conj(hub) * hub_tangent).real
     phase_coefficient = 2 * np.pi * kerr * duration
     rotation = np.exp(-1j * phase_coefficient * hub_occupation)
     tangent[0] = rotation * (hub_tangent - 1j * phase_coefficient * hub * occupation_change)
@@ -58,7 +59,9 @@ def integrate(state,
               kerr, 
               checkpoints, 
               step, 
-              renormalize_interval=1.0):
+              renormalize_interval=1.0,
+              *,
+              backend="numpy"):
     """Evolve one state and tangent using kHz and ms, returning rates in 1/ms.
 
     Checkpoints, step and renormalize_interval are all in ms. Checkpoints must
@@ -68,7 +71,10 @@ def integrate(state,
     At the end of each interval, record the length of the full tangent and
     rescale it to unit length. Each rate is the sum of the log stretch factors
     divided by elapsed time, including the initial alignment transient.
+    Use backend="numba" to compile the split-step and renormalization loop.
     """
+    if backend not in ("numpy", "numba"):
+        raise ValueError("The Lyapunov backend must be 'numpy' or 'numba'.")
     checkpoints = np.asarray(checkpoints, dtype=float)
     if not np.isfinite(step) or step <= 0:
         raise ValueError("The maximum step must be finite and positive.")
@@ -95,11 +101,7 @@ def integrate(state,
         raise ValueError("The initial tangent must be nonzero.")
     tangent /= initial_length
     start_energy = classical_energy(state, matrix, kerr)
-    start_action = np.sum(abs(state) ** 2)
-    sum_log_stretch = 0.0
-    energy_drift = 0.0
-    action_drift = 0.0
-    estimates = []
+    start_action = np.sum(np.abs(state) ** 2)
     # Three symmetric Kerr–linear–Kerr steps (Yoshida) share their boundary Kerr kicks.
     outer_weight = 1.0 / (2.0 - 2.0 ** (1.0 / 3.0))
     middle_weight = 1.0 - 2.0 * outer_weight
@@ -108,6 +110,33 @@ def integrate(state,
     middle_linear_step = linear_propagator(eigenvalues, eigenvectors, middle_weight * step_duration)
     end_kick_duration = 0.5 * outer_weight * step_duration
     inner_kick_duration = 0.5 * (outer_weight + middle_weight) * step_duration
+
+    integrate_steps = _integrate_steps
+    if backend == "numba":
+        integrate_steps = _compiled_steps()
+        # Numba's matrix products require the same dtype for both operands.
+        matrix = np.ascontiguousarray(matrix, dtype=np.complex128)
+        outer_linear_step = np.ascontiguousarray(outer_linear_step, dtype=np.complex128)
+        middle_linear_step = np.ascontiguousarray(middle_linear_step, dtype=np.complex128)
+        kerr = float(kerr)
+        renormalize_interval = float(renormalize_interval)
+    return integrate_steps(
+        state, tangent, matrix, kerr, intervals, steps_per_interval, renormalize_interval,
+        outer_linear_step, middle_linear_step, end_kick_duration, inner_kick_duration,
+        start_energy, start_action,
+    )
+
+
+def _integrate_steps(
+    state, tangent, matrix, kerr, intervals, steps_per_interval, renormalize_interval,
+    outer_linear_step, middle_linear_step, end_kick_duration, inner_kick_duration,
+    start_energy, start_action,
+):
+    sum_log_stretch = 0.0
+    energy_drift = 0.0
+    action_drift = 0.0
+    estimates = np.empty(len(intervals))
+    next_checkpoint = 0
     for interval in range(1, intervals[-1] + 1):
         for _ in range(steps_per_interval):
             nonlinear_kick(state, tangent, kerr, end_kick_duration)
@@ -122,10 +151,31 @@ def integrate(state,
         sum_log_stretch += np.log(stretch_factor)
         tangent /= stretch_factor
 
-        current_action = np.sum(abs(state) ** 2)
+        current_action = np.sum(np.abs(state) ** 2)
         energy_drift = max(energy_drift, abs(classical_energy(state, matrix, kerr) - start_energy))
         action_drift = max(action_drift, abs(current_action - start_action))
-        if interval in intervals:
+        if interval == intervals[next_checkpoint]:
             elapsed_time = interval * renormalize_interval
-            estimates.append(sum_log_stretch / elapsed_time)
-    return np.asarray(estimates), energy_drift, action_drift
+            estimates[next_checkpoint] = sum_log_stretch / elapsed_time
+            next_checkpoint += 1
+    return estimates, energy_drift, action_drift
+
+
+@lru_cache(maxsize=1)
+def _compiled_steps():
+    try:
+        from numba import njit
+        from numba.extending import register_jitable
+    except ImportError as error:
+        raise ImportError("Install Numba or select backend='numpy' for Lyapunov integration.") from error
+
+    register_jitable(nonlinear_kick)
+    register_jitable(classical_energy)
+    # Disk-cache the package import so workers can reload it as Numerics.lyapunov.
+    # The legacy bare import uses a different module name for the same source file.
+    return njit(cache=bool(__package__), fastmath=False)(_integrate_steps)
+
+
+def warm_up_numba():
+    """Compile or load the worker signature using a one-step dummy trajectory."""
+    integrate([1.0], [1.0j], np.zeros((1, 1)), 0.0, [1.0], 1.0, backend="numba")

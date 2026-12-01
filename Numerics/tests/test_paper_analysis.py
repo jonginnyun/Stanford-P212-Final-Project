@@ -53,6 +53,7 @@ def test_paper_notebook_runs_all_analyses_and_exports_figures(tmp_path, monkeypa
     with plt.rc_context():
         try:
             exec(compile(setup_source, f"{notebook_path}:cell_{setup_index}", "exec"), namespace)
+            assert namespace["lyapunov_backend"] == "numba"
             initial_tangent = namespace["initial_tangent"]
             classical_dynamics = namespace["classical_dynamics"]
             monkeypatch.setattr(classical_dynamics, "DEFAULT_RNG", classical_dynamics.DEFAULT_RNG)
@@ -72,6 +73,7 @@ def test_paper_notebook_runs_all_analyses_and_exports_figures(tmp_path, monkeypa
                 initial_conditions_per_pattern=1,
                 observation_times_ms=observation_times_ms,
                 maximum_workers=1,
+                lyapunov_backend="numpy",
                 number_of_trace_times=31,
                 save_figures=True,
                 figure_output_directory=pdf_directory,
