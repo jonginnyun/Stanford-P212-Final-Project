@@ -23,14 +23,13 @@
 \maketitle
 
 \section{Introduction}
-Statistical mechanics, which is one of the core bedrocks of modern physics, 
-relies on the notion of ensemble average. However, the quantity to which we apply 
-such notion is usually time-averaged one. This disparity between the notion of ensemble 
-average and time-average is classically filled in by ergodicity. The notion of 
-ergodicity spurs the study of chaos, in that strongly globaly chaotic system is 
-guaranteed to be ergodic and thermal (Appendix~\ref{app:classical_chaos}). 
+Statistical mechanics, which is one of the cornerstones of modern physics, relies on the notion 
+of ensemble average that applies only to time--averaged quantities. This disparity between the 
+notion of ensemble average and time--average is classically filled in by the concept of 
+ergodicity. Ergodicity, in turn, motivates the study of chaos, in that strongly globaly chaotic 
+system is guaranteed to be ergodic and thermal (Appendix~\ref{app:classical_chaos}). 
 
-For quantum systems, the same question remains, but the extension is not strightforward.
+The same question arises in quantum mechanics, but the extension is not strightforward.
 This is because the quantization of canonical variables foils the 
 phase space from being well-defined \cite{dalessio2016}. Replacing the classical 
 phase space with Hilbert space is not viable as well, for the time evolution is 
@@ -261,6 +260,34 @@ difference between $n_aa$ and $n_{mc}$ by calculating
 \end{align*}
 , where $N_\mathrm{bulk}$ is the number of eigenstates in this bulk window \cite{kim2014testing}.
 The occupation is divided by $N$ to compare different photon sectors.
+
+\subsection{Calculation of Adiabatic Gauge Potential}
+
+As a complementary perspective to the level statistics, we study how much the energy 
+eigenstates change under a small change of Kerr and disorder by measuring the fidelity 
+instability, or the norm of regularized adiabatic gauge potential (AGP) of 
+Ref.~\cite{pandey2020,kim2024} (see Appendix~\ref{app:agp} for details).
+
+Specifically, at fixed $\vec{\xi}$, we use the five perturbation operators for changing
+Kerr $K$ and the four leaf detunings $\delta_i$,
+\begin{align*}
+    O_0 &= \frac{\partial H}{\partial K}= \frac{n_m(n_m-1)}{2},\\
+    O_i &= \frac{\partial H}{\partial\delta_i} = s_i^\dagger s_i,\qquad i=1,\ldots,4
+\end{align*}
+. For each disorder realization $r$, the squared regularized AGP norm for each operator is 
+calculated as follows
+\begin{align*}
+    G_j^{(r)}(\mu)
+    &= \frac{1}{D}\sum_n\sum_{a\neq n}
+    \frac{(\Delta_{an}^{(r)})^2}
+    {((\Delta_{an}^{(r)})^2+\mu^2)^2}
+    |\langle a^{(r)}|O_j|n^{(r)}\rangle|^2,
+\end{align*}
+, where $\Delta_{an}^{(r)}=E_a^{(r)}-E_n^{(r)}$. The calculation is done
+at $N=3$ photon sector with $\mu=5.915$ and $30$ kHz, the former is from the recipe of 
+Ref.~\cite{pandey2020}, and the latter from the experimental limitation imposed by coherence 
+of the device in Ref.~\cite{li2026cascaded}. Also, the AGP norm is averaged over disorder 
+ensemble, which is sampled following the same procedure as in the level statistics analysis.
 
 \section{Results and Discussion}
 \subsection{Lyapunov Exponent and Classical Chaos}
@@ -817,6 +844,77 @@ K|z_m|^2 & 0\\
 \vec{g_i}^\dagger & \delta_i
 \end{pmatrix}
 \end{equation*}
+
+\newpage
+\section{Quantum Geometric Tensor and Adiabatic Gauge Potential}\label{app:agp}
+
+\subsection{Change of an Eigenstate and Quantum Geometric Tensor}
+
+Suppose there is a normalized state $|\psi(\vec{\lambda})\rangle$, where changing
+$\vec{\lambda}$ results in the change in $|\psi\rangle$. If the change in
+$\vec{\lambda}$ is infinitesimal, the resultant change in the state is
+\begin{align*}
+    |\psi(\vec{\lambda}+d\vec{\lambda})\rangle
+    &\approx |\psi(\vec{\lambda})\rangle+\sum_j d\lambda_j |d_j\psi\rangle,
+\end{align*}
+where $|d_j\psi\rangle$ is the derivative with respect to $\lambda_j$ at fixed values
+of the other parameters. The meaningful deviation should be without a component along
+$|\psi\rangle$, as a change of its overall phase gives the same physical state.
+Specifically, the part of $|d_j\psi\rangle$ orthogonal to the state is
+\begin{align*}
+    |v_j\rangle
+    &= (\mathbb{I}-|\psi\rangle\langle\psi|)|d_j\psi\rangle.
+\end{align*}
+The quantum geometric tensor (QGT) is a collection of inner products of these
+``meaningful'' deviations, which gives information about how the fidelity decreases
+as the parameter is perturbed. As the projection operator squared is itself,
+\begin{align*}
+    Q_{ij} &= \langle v_i|v_j\rangle\\
+    &= \langle d_i\psi|(\mathbb{I}-|\psi\rangle\langle\psi|)|d_j\psi\rangle.
+\end{align*}
+The real part gives the Fubini--Study metric, and the imaginary part is related
+to the Berry curvature. In this regard, the leading change of the fidelity for
+a given displacement in the parameter space is
+\begin{align*}
+    1-|\langle\psi(\vec{\lambda})|\psi(\vec{\lambda}+d\vec{\lambda})\rangle|^2
+    &\approx \sum_{ij}d\lambda_i d\lambda_j\operatorname{Re} Q_{ij}.
+\end{align*}
+
+\subsection{Regularized AGP and the Metric}
+
+For a specific eigenstate branch $|n\rangle$, the AGP $A_j$ is defined through
+$i|d_j n\rangle=A_j|n\rangle$. Inserting the sum over other eigenstates into the
+projector above gives the QGT for this eigenstate as
+\begin{align*}
+    Q_{ij}^{(n)}
+    &= \sum_{a\neq n}\langle d_i n|a\rangle\langle a|d_j n\rangle\\
+    &= \sum_{a\neq n}\langle n|A_i|a\rangle\langle a|A_j|n\rangle.
+\end{align*}
+To calculate the matrix element of $A_j$, we differentiate the eigenvalue equation
+$\mathcal H|n\rangle=\varepsilon_n|n\rangle$ with respect to $\lambda_j$ and take
+the inner product with $|a\rangle$. For distinct energies, this gives
+\begin{align*}
+    \langle a|d_j n\rangle
+    &= \frac{\langle a|O_j|n\rangle}{\varepsilon_n-\varepsilon_a},
+\end{align*}
+where $O_j$ is the derivative of $\mathcal H$ with respect to $\lambda_j$.
+Following Ref.~\cite{pandey2020}, we use the regularized matrix element
+\begin{align*}
+    \langle a|\mathcal A_j^{(\mu)}|n\rangle
+    &= -i\frac{\Delta_{an}}{\Delta_{an}^2+\mu^2}\langle a|O_j|n\rangle.
+\end{align*}
+Here, $\mu$ sets the scale below which small energy differences are suppressed.
+The regularized matrix element is zero at $\Delta_{an}=0$.
+The quantity used in the calculation is the real part of the eigenstate-averaged
+tensor constructed using this regularized AGP, as in Ref.~\cite{kim2024}.
+\begin{align*}
+    G_{ij}(\mu)
+    &= \frac{1}{D}\sum_n\sum_{a\neq n}\operatorname{Re}
+       \left[\langle n|\mathcal A_i^{(\mu)}|a\rangle
+       \langle a|\mathcal A_j^{(\mu)}|n\rangle\right].
+\end{align*}
+The diagonal element is the squared AGP norm for each parameter direction. For a
+unit direction $\vec u$, the squared norm is $\sum_{ij}u_iG_{ij}u_j$.
 
 
 %---------------------------------------------------------------------------------------
